@@ -115,6 +115,7 @@ td:first-child{color:var(--muted);width:46%}
 footer{font-size:12px;color:var(--muted);padding-top:26px}
 @media(max-width:860px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.mgrid{grid-template-columns:1fr}.divider,.title .s{display:none}}
 @media(max-width:520px){.cards{grid-template-columns:1fr}.top .wrap{padding:12px 16px}.page{padding:20px 16px}}
+.rcards{display:grid;gap:8px}.rc{border:1px solid #e3e3e3;border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.45}.rc .rt{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.rc .rt .small{margin-left:auto}.rc .rl a{word-break:break-all}
 </style>
 </head>
 <body>
@@ -378,7 +379,9 @@ function drawRoster(){const el=$('#roster');if(!el||!roster)return;
  const hasLv=roster.some(r=>r[2]);
  const C=[[0,'Age'],[1,'Team'],...(hasLv?[[2,'Level']]:[]),[3,'Head coach'],[6,'Practice'],[4,'Phone'],[5,'Email']];const ar=n=>rSort[0]===n?(rSort[1]>0?' ▲':' ▼'):'';
  const cell=(r,n)=>n===0?`<b>${esc(r[0])}</b>`:n===4?splitMulti(r[4]).map(p=>`<a href="tel:${esc(p.replace(/[^\d+]/g,''))}">${esc(p)}</a>`).join('<br>'):n===5?splitMulti(r[5]).map(e=>`<a href="mailto:${esc(e)}">${esc(e)}</a>`).join('<br>'):n===3?splitMulti(r[3]).map(esc).join('<br>'):esc(r[n]);
- el.innerHTML=(rosterNote?`<p class="small">${need(rosterNote)}</p>`:'')+`<p class="small">${rows.length} of ${roster.length} teams</p><table class="dt"><tr>${C.map(([n,h])=>`<th onclick="sortR(${n})">${h}${ar(n)}</th>`).join('')}<th>GameChanger</th></tr>${rows.map(r=>`<tr>${C.map(([n])=>`<td>${cell(r,n)}</td>`).join('')}<td>${isUrl(r[7])?`<a href="${esc(r[7])}" target="_blank" rel="noopener">Open →</a>`:''}</td></tr>`).join('')}</table>`}
+ const head=(rosterNote?`<p class="small">${need(rosterNote)}</p>`:'')+`<p class="small">${rows.length} of ${roster.length} teams</p>`;
+ if(innerWidth<640){el.innerHTML=head+`<div class="rcards">${rows.map(r=>`<div class="rc"><div class="rt"><b>${esc(r[1]||r[0])}</b>${r[2]?` <span class="tag">${esc(r[2])}</span>`:''}<span class="small">${esc(r[6])}</span></div><div>${cell(r,3)}</div><div class="rl">${cell(r,4)}</div><div class="rl">${cell(r,5)}</div>${isUrl(r[7])?`<a href="${esc(r[7])}" target="_blank" rel="noopener">GameChanger →</a>`:''}</div>`).join('')}</div>`;return}
+ el.innerHTML=head+`<table class="dt"><tr>${C.map(([n,h])=>`<th onclick="sortR(${n})">${h}${ar(n)}</th>`).join('')}<th>GameChanger</th></tr>${rows.map(r=>`<tr>${C.map(([n])=>`<td>${cell(r,n)}</td>`).join('')}<td>${isUrl(r[7])?`<a href="${esc(r[7])}" target="_blank" rel="noopener">Open →</a>`:''}</td></tr>`).join('')}</table>`}
 
 /* ---- Practice plan builder ---- */
 function togglePlan(i){plan=plan.some(p=>p.i===i)?plan.filter(p=>p.i!==i):[...plan,{i,m:mins(drills[i])||10}];if(planOpen)drawModal();else if(tab==='drills')drawDrills()}
@@ -439,6 +442,7 @@ async function loadContent(){const T=CONTENT_TABS;const get=g=>sheetTab(g).catch
   const uc=S('umpire');if(uc!==null)UMPIRE_CONTACT=uc;const cal=S('calendar');if(cal)CALENDAR_ID=cal;const db=S('draft');if(db!==null&&db!=='')SHOW_DRAFT=yes(db)}
  if(!planOpen)render()}
 render();loadContent();
+let wasNarrow=innerWidth<640;addEventListener('resize',()=>{const n=innerWidth<640;if(n!==wasNarrow){wasNarrow=n;drawRoster()}});
 
 </script>
 </body>
