@@ -254,12 +254,13 @@ function render(){
    <table><tr><td>0–10</td><td>Movement prep and throwing mechanics</td></tr><tr><td>10–30</td><td>Tee and front-toss stations</td></tr><tr><td>30–50</td><td>Position work or live pitching as space allows</td></tr><tr><td>50–60</td><td>Situational quiz and wrap-up</td></tr></table></div></div>`,
 
  teams:()=>`<h2>${esc(TEAM_TAB_NAME)}</h2><p class="lead">Every Quakes team by age, with its head coach, practice location and GameChanger page, plus who to contact in the organization.</p>
-  <div class="box"><h3>Team roster</h3>
-   <div class="row" style="margin-top:10px"><input type="search" id="rq" placeholder="Search team, coach or email" oninput="drawRoster()"><select id="ra" onchange="drawRoster()"><option value="">All ages</option></select><select id="rl" onchange="drawRoster()"><option value="">All levels</option></select><select id="rp" onchange="drawRoster()"><option value="">All locations</option></select></div>
-   <div id="roster" class="tscroll"><p class="small">Loading teams…</p></div><p class="small">Click a column heading to sort.</p></div>
+
   <div class="row">${linkBtn('Indoor practice schedule',INDOOR_SCHEDULE_URL,'btn ghost')}${linkBtn('Outdoor practice schedule',OUTDOOR_SCHEDULE_URL,'btn ghost')}</div>
   <div class="two"><div class="box"><h3>Organization contacts</h3><table>${ORG_CONTACTS.map(([r,n])=>`<tr><td>${esc(r)}</td><td>${n?esc(n):need('name needed')}</td></tr>`).join('')}</table></div>
-  <div class="box"><h3>New-coach checklist</h3><ul>${CHECKLIST.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div></div>`,
+  <div class="box"><h3>New-coach checklist</h3><ul>${CHECKLIST.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div></div>
+  <div class="box"><h3>Team roster</h3>
+   <div class="row" style="margin-top:10px"><input type="search" id="rq" placeholder="Search team, coach or email" oninput="drawRoster()"><select id="ra" onchange="drawRoster()"><option value="">All ages</option></select><select id="rl" onchange="drawRoster()"><option value="">All levels</option></select><select id="rp" onchange="drawRoster()"><option value="">All locations</option></select></div>
+   <div id="roster" class="tscroll"><p class="small">Loading teams…</p></div><p class="small">On a computer, click a column heading to sort.</p></div>`,
 
  events:()=>`<h2>Events &amp; Calendar</h2><p class="lead">Practices, tournaments, coach meetings and organization events in one shared calendar. Coaches add events from Google Calendar on their phone; they appear here automatically.</p>
   ${CALENDAR_ID?`<iframe class="gcal" src="https://calendar.google.com/calendar/embed?src=${encodeURIComponent(CALENDAR_ID)}&ctz=America%2FChicago&showPrint=0&showTitle=0" title="Quakes calendar"></iframe>`:calendarMock()}`,
