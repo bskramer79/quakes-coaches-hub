@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nebraska Quakes | Coaches Hub</title>
+<style>
+:root{--red:#b5122e;--red-dark:#8f0e24;--ink:#131313;--text:#2a2f38;--muted:#68707d;--line:#e3e6ea;--bg:#f6f7f9}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--text);background:var(--bg);display:flex;flex-direction:column}
+a{color:var(--red)}
+.top{background:var(--ink);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:22px;padding:10px 24px}
+.logo img{height:64px;display:block}
+.wordmark{line-height:1.05}
+.wordmark .a{font-size:12px;letter-spacing:3px;font-weight:700;color:#c9ced6}
+.wordmark .b{font-size:26px;font-weight:900;letter-spacing:.5px;font-style:italic;color:#fff}
+.wordmark .b span{color:#ff4b63}
+.divider{width:1px;align-self:stretch;background:#3a404b}
+.title .t{font-size:22px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.title .s{font-size:12px;color:#aab1bc;letter-spacing:1.5px;text-transform:uppercase;margin-top:3px}
+.leadmark{margin-left:auto;text-align:center;line-height:1;cursor:pointer;background:none;border:0;color:#fff;font:inherit;padding:0}
+.leadmark .w{font-size:28px;font-weight:900;font-style:italic;letter-spacing:.5px}
+.leadmark .w span{color:#ff2d48}
+.leadmark .g{font-size:11px;color:#d5d9df;margin-top:4px;letter-spacing:.3px}
+.leadmark svg{display:block;margin:3px auto 0}
+.leadhero{display:flex;align-items:center;gap:18px;background:var(--ink);color:#fff;border-radius:8px;padding:18px 22px;margin-bottom:18px}
+.leadhero .leadmark{margin-left:0}
+.leadhero p{margin:0;color:#c9ced6;line-height:1.5}
+@media(max-width:700px){.top .leadmark{display:none}.leadhero{flex-direction:column;align-items:flex-start}}
+.cal-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.cal-head h3{margin:0;min-width:150px}
+.cal-head .nb{border:1px solid var(--line);background:#fff;border-radius:6px;width:34px;height:34px;cursor:pointer;font-size:16px}
+.cal-head .btn{margin-left:auto}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);background:#fff;border-radius:8px;overflow:hidden}
+.cal .dow{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;padding:7px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#fafbfc}
+.cal .day{min-height:92px;padding:5px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12px}
+.cal .day.out{background:#fafbfc;color:#b4bac3}
+.cal .day.today .n{background:var(--red);color:#fff;border-radius:50%}
+.cal .n{display:inline-flex;width:22px;height:22px;align-items:center;justify-content:center;font-weight:700}
+.ev{display:block;margin-top:3px;padding:2px 5px;border-radius:4px;font-size:11px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+.ev.meeting{background:#b5122e}.ev.practice{background:#2f5d8a}.ev.clinic{background:#2e7d4f}.ev.lead{background:#131313}.ev.social{background:#8a5a12}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:10px 0 18px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.agenda .it{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-bottom:8px}
+.agenda .d{text-align:center;min-width:44px;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.agenda .d .m{background:var(--red);color:#fff;font-size:10px;font-weight:800;padding:2px 0}
+.agenda .d .dd{font-size:18px;font-weight:800;color:var(--ink);padding:2px 0}
+.agenda b{color:var(--ink)}
+.gcal{width:100%;height:640px;border:1px solid var(--line);border-radius:8px;background:#fff}
+@media(max-width:700px){.cal .day{min-height:58px}.ev{font-size:0;height:6px;padding:0}}
+nav{background:var(--red);overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav .wrap{display:flex;padding:0 14px}
+nav button{background:none;border:0;color:#fff;font:inherit;font-size:13px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:13px 14px;cursor:pointer;border-bottom:3px solid transparent;opacity:.88}
+nav button:hover{opacity:1;background:rgba(0,0,0,.08)}
+nav button.on{opacity:1;border-bottom-color:#fff}
+main{flex:1;overflow-y:auto}
+.wrap{max-width:1120px;margin:0 auto}
+.page{padding:28px 24px 40px}
+.notice{font-size:13px;color:#6b5512;background:#fff8e1;border:1px solid #eedc9a;border-radius:8px;padding:9px 13px;margin-bottom:22px}
+h1{font-size:28px;color:var(--ink);margin:0 0 6px}
+h2{font-size:22px;color:var(--ink);margin:0 0 6px}
+h3{font-size:16px;color:var(--ink);margin:0 0 6px}
+.lead{color:var(--muted);margin:0 0 22px;max-width:720px;line-height:1.5}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-top:3px solid var(--red);border-radius:8px;padding:16px;cursor:pointer;text-align:center;font:inherit;color:inherit;display:flex;flex-direction:column;justify-content:flex-start;align-items:center}
+.card:hover{box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.card p{margin:0;font-size:13px;color:var(--muted);line-height:1.45}
+.box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:14px}
+.box p,.box li{line-height:1.5}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--red-dark);background:#fbe9ec;border-radius:4px;padding:3px 7px;margin:0 5px 5px 0}
+.quick{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;background:#fff;margin-top:22px}
+.quick .label{background:var(--ink);color:#fff;font-weight:800;font-size:12px;letter-spacing:1.5px;padding:14px 16px;display:flex;align-items:center}
+.quick a,.quick span.ph{flex:1;min-width:150px;padding:14px 16px;font-size:13px;font-weight:600;color:var(--text);text-decoration:none;border-left:1px solid var(--line)}
+.quick a:hover{color:var(--red)}
+.ph{background:#fff8e1;color:#8a6d10!important;font-style:italic}
+.phn{display:inline-block;background:#fff8e1;color:#8a6d10;border:1px dashed #e0c25a;border-radius:4px;padding:1px 6px;font-size:12px;font-style:italic}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+input[type=search],select{border:1px solid #cfd4dc;border-radius:6px;padding:10px;font:inherit;background:#fff}
+input[type=search]{flex:1;min-width:200px}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:6px;padding:10px 16px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--red-dark)}
+.btn.ghost{background:#fff;color:var(--red);border:1px solid var(--red)}
+.btn.ghost:hover{background:#fbe9ec}
+.btn.sm{padding:6px 10px;font-size:13px}
+.drill{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:10px}
+.drill p{margin:6px 0;font-size:14px;line-height:1.5}
+.small{font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:8px 0;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{color:var(--muted);width:46%}
+.dt{font-size:13px}.dt th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);padding:6px 4px;border-bottom:2px solid var(--line);cursor:pointer;white-space:nowrap;user-select:none}
+.dt th:hover{color:var(--red)}.dt td{padding:7px 4px;width:auto!important;color:var(--text)!important}
+.dt tr.sel td{background:#fbe9ec}
+.tscroll{overflow-x:auto}
+.planbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:8px;padding:10px 14px;margin-bottom:14px}
+.modal{position:fixed;inset:0;background:rgba(10,12,16,.55);display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;z-index:50;overflow-y:auto}
+.mbox{background:#fff;border-radius:10px;max-width:1000px;width:100%;padding:20px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.mhead{display:flex;align-items:center;gap:10px;margin-bottom:12px}.mhead h2{margin:0}.mhead .x{margin-left:auto;border:0;background:none;font-size:26px;cursor:pointer;color:var(--muted)}
+.mgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+.plist .pi{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:6px 8px;margin-bottom:6px;font-size:13px}
+.plist .pi span{flex:1}.plist input{width:52px;padding:4px;border:1px solid #cfd4dc;border-radius:4px;font:inherit}
+.mini{border:1px solid var(--line);background:#fff;border-radius:4px;cursor:pointer;padding:2px 6px;font-size:12px}
+.tot{font-weight:800;color:var(--ink);margin:8px 0}
+.saves{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.okmsg{font-size:12px;color:#2e7d4f;margin-top:8px}
+.steps li{margin-bottom:6px}
+.books h4{margin:12px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--red-dark)}
+.books ul{margin:0;padding-left:18px}
+.sec{margin:26px 0 10px}
+footer{font-size:12px;color:var(--muted);padding-top:26px}
+@media(max-width:860px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.mgrid{grid-template-columns:1fr}.divider,.title .s{display:none}}
+@media(max-width:520px){.cards{grid-template-columns:1fr}.top .wrap{padding:12px 16px}.page{padding:20px 16px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="logo" id="logo"></div>
+  <div class="divider"></div>
+  <div class="title"><div class="t">Coaches Hub</div><div class="s">Resources · Development · Organization</div></div>
+  <button class="leadmark" onclick="go('lead')" aria-label="Quakes LEAD"><div class="w">QUAKES <span>LEAD</span></div><div class="g">Lead · Empower · Aspire · Develop</div><svg width="120" height="8" viewBox="0 0 120 8"><path d="M2 6 C40 1, 80 0, 118 3" stroke="#ff2d48" stroke-width="3" fill="none" stroke-linecap="round"/></svg></button>
+</div></header>
+<nav><div class="wrap" id="nav"></div></nav>
+<main><div class="wrap page" id="page"></div></main>
+
+<script>
+/* ============ SETTINGS — edit these ============ */
+// Your Quakes logo image (leave '' to show a text wordmark).
+const LOGO_URL = '__LOGO__';
+// Name of the team tab in the red bar.
+const TEAM_TAB_NAME = 'Teams & Coaches';
+// Google Form where coaches submit drills, and its responses sheet published as CSV.
+const DRILL_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfJBwJTqKnRYL_-YWqBsdb0Akd8xZ-hzFvzYQyy504L6_1sZQ/viewform';
+const DRILLS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRlcHngB4NnTVHAmI4mcrpaAsbApt0DtkVYS94p87fWlR8sub-ncihHUWp6sAZVZG_nSekK2TAEPa8m/pub?output=csv';
+// Practice plan form, and its responses sheet published as CSV.
+const PLAN_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScYdUSZ9hC6oGFHkjdqVMgP6ZyKhxxMPuqYwaUb1YLvzTapPw/viewform';
+const PLANS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTs3dwGZpZjTc02j75PzqtTJQ1c-NIJElXQ8C7sheAfL55mjzLmyWEw9VvjZBmteDNrG_FPbNNU5Onf/pub?output=csv';
+// Team roster sheet published as CSV. Columns: Age, Team, Head Coach, Phone, GameChanger Link.
+const ROSTER_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRV8aZl_cvYrNMvtGOW3k0WlF95gmQUApNLEiGwrl2gpzrrCm4uMeJqVKFH9YgOQAlOXGfYB6js-E7p/pub?output=csv';
+// Links. Leave '' and the hub shows a yellow "link needed" placeholder.
+const COACH_INFO_URL = 'https://docs.google.com/document/d/1Y4FRqYwXYljXEfIPxJjmvKsvoyQCRlWU4RKpsdiGcjs/edit';
+const OUTDOOR_SCHEDULE_URL = 'https://docs.google.com/spreadsheets/d/1wCF20TCkfyg1w5U4X_kfcXaFvZONu8U-ZuUHutZf-Bk/edit';
+const INDOOR_SCHEDULE_URL = '';
+const DRILL_VIDEOS_URL = '';   // private / unlisted Quakes YouTube channel or playlist
+const UMPIRE_CONTACT = '';     // who coaches contact to book an umpire (name, phone or email)
+const QUICK_LINKS = [
+  ['Coaches Information Document', COACH_INFO_URL],
+  ['Indoor Practice Schedule', INDOOR_SCHEDULE_URL],
+  ['Outdoor Practice Schedule', OUTDOOR_SCHEDULE_URL],
+  ['Drill Videos', DRILL_VIDEOS_URL],
+  ['Submit a Drill', DRILL_FORM_URL],
+  ['Submit a Practice Plan', PLAN_FORM_URL]
+];
+// Coaching book list. Replace the placeholders with real titles.
+const BOOKS = [
+  ['Mental skills', ['Title to add', 'Title to add']],
+  ['Hitting philosophy', ['Title to add', 'Title to add']],
+  ['Fielding fundamentals', ['Title to add']],
+  ['Leadership & team culture', ['Title to add']]
+];
+// Steps for booking an umpire for a scrimmage or friendly. Draft: confirm with LEAD.
+const UMPIRE_STEPS = [
+  'Confirm the date, time and field with the other coach and the field scheduler.',
+  'Request an umpire from the Quakes umpire contact at least a week ahead.',
+  'Agree on the fee and who pays.',
+  'Send the umpire the field address, start time and age-group rules.',
+  'Pay the umpire at the field and log it in the team budget.'
+];
+// Shared Google Calendar ID. When set, the real calendar replaces the mock-up.
+const CALENDAR_ID = '';
+// Mock-up events shown until CALENDAR_ID is set. These are SAMPLES, not real dates.
+const SAMPLE_EVENTS = [
+  ['2026-12-03','Coaches collaboration meeting','7:00 PM · Location TBD','meeting'],
+  ['2026-12-06','14U indoor practice','10:00 AM · Smash Indoor','practice'],
+  ['2026-12-10','Quakes LEAD mentorship kickoff','6:30 PM · Virtual','lead'],
+  ['2026-12-13','Winter skills clinic','1:00 PM · All ages','clinic'],
+  ['2026-12-13','12U indoor practice','4:00 PM · Victory Center','practice'],
+  ['2026-12-19','Family movie night','6:00 PM · Location TBD','social'],
+  ['2027-01-07','Coach education: player development','7:00 PM · Virtual','meeting'],
+  ['2027-01-10','14U indoor practice','10:00 AM · Smash Indoor','practice']
+];
+/* =============================================== */
+
+const SAMPLE_DRILLS=[
+ {name:'Four-corner infield progression',category:'Infield',age:'10U–18U',duration:'15 min',equipment:'Softballs, gloves, bases',instructions:'Athletes split across four stations and progress from routine ground balls to throws under time pressure. Adapt difficulty and check safe spacing.',video:''},
+ {name:'Hitting station rotation',category:'Hitting',age:'9U–18U',duration:'25 min',equipment:'Tees, nets, balls',instructions:'Tee mechanics, front toss and situational hitting stations. Rotate small groups every 7–8 minutes.',video:''},
+ {name:'First-to-third decision reads',category:'Baserunning',age:'12U–18U',duration:'15 min',equipment:'Bases, cones',instructions:'Coach shows ball-location cues; runners practice deciding when to advance or hold.',video:''},
+ {name:'Cutoff communication walk-through',category:'Team Defense',age:'10U–18U',duration:'20 min',equipment:'Bases, softballs',instructions:'Rehearse alignment, loud calls and throw destination before adding game-speed reps.',video:''}
+];
+const SAMPLE_ROSTER=[['10U','B','Sample coach','','',''],['12U','A','Sample coach','','',''],['14U','Gold','Sample coach','','','']];
+const LEVEL_ORDER=['C','B','A','Regional','Gold','National'];
+const lvRank=l=>{const i=LEVEL_ORDER.findIndex(x=>x.toLowerCase()===String(l).toLowerCase());return i<0?99:i};
+const SKILLS=['Hitting','Pitching','Catching','Infield','Outfield','Baserunning','Team Defense','Other'];
+const TABS=[['home','Home'],['drills','Drill Library'],['plans','Practice Plans'],['teams',TEAM_TAB_NAME],['events','Events'],['resources','Coach Resources'],['lead','Quakes LEAD']];
+let tab='home', drills=null, drillNote='', roster=null, rosterNote='', plan=[], rSort=[0,1], mSort=['name',1], planOpen=false;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isUrl=u=>/^https:\/\//.test(u||'');
+const need=t=>`<span class="phn">${esc(t)}</span>`;
+const linkBtn=(t,u,cls='btn')=>isUrl(u)?`<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:need(t+': link needed');
+const mins=d=>parseInt(d.duration)||0;
+const ageNum=a=>parseInt(a)||0;
+const fitsAge=(d,a)=>{if(!a)return true;const n=(d.age||'').match(/\d+/g);if(!n)return true;const lo=+n[0],hi=+(n[1]||n[0]);return ageNum(a)>=lo&&ageNum(a)<=hi};
+
+$('#logo').innerHTML = LOGO_URL
+  ? `<img src="${esc(LOGO_URL)}" alt="Nebraska Quakes Softball">`
+  : `<div class="wordmark"><div class="a">NEBRASKA</div><div class="b">QUAKES <span>SOFTBALL</span></div></div>`;
+
+function go(t){tab=t;render();$('main').scrollTop=0}
+function card(t,title,body){return `<button class="card" onclick="go('${t}')"><h3>${esc(title)}</h3><p>${body}</p></button>`}
+
+function render(){
+ $('#nav').innerHTML=TABS.map(([id,l])=>`<button class="${tab===id?'on':''}" onclick="go('${id}')">${esc(l)}</button>`).join('');
+ const p=$('#page'); const notice=`<div class="notice"><b>Draft for leadership review.</b> Sample content is labeled. Not yet approved for publishing.</div>`;
+ const pages={
+ home:()=>`${notice}<h1>Welcome to the Coaches Hub</h1><p class="lead">One place for Quakes coaches to share drills and practice plans, develop players, and keep the organization aligned.</p>
+  <div class="cards">
+   ${card('drills','Drill Library','Drills by skill and age group, contributed by Quakes coaches.')}
+   ${card('plans','Practice Plans','Ready-to-use plans, plus a builder to make your own from the drill library.')}
+   ${card('teams',TEAM_TAB_NAME,'Every team with its coach, phone and GameChanger, plus who to contact.')}
+   ${card('events','Events','Coach meetings, clinics and organization events.')}
+   ${card('resources','Coach Resources','Player development, parents and code of conduct, books, and booking an umpire.')}
+   ${card('lead','Quakes LEAD','Mentorship, coach development and monthly collaboration.')}
+  </div><h3 class="sec">Upcoming</h3><div class="agenda">${upcoming(3)}</div>${quick()}<footer>Nebraska Quakes Coaches Hub · Draft concept for leadership review · Not official organization policy</footer>`,
+
+ drills:()=>`<h2>Drill Library</h2><p class="lead">Search or filter by skill. Coaches add drills through a short form; approved drills appear here automatically. Use <b>+ Add to plan</b> to build a practice plan as you browse.</p>
+  <div class="row"><input type="search" id="q" placeholder="Search drills, equipment or notes" oninput="drawDrills()">
+  <select id="cat" onchange="drawDrills()"><option value="">All skills</option>${SKILLS.map(s=>`<option>${s}</option>`).join('')}</select>
+  ${DRILL_FORM_URL?`<a class="btn" href="${esc(DRILL_FORM_URL)}" target="_blank" rel="noopener">+ Submit a drill</a>`:''}</div>
+  <div id="planbar"></div><div id="results"><p class="small">Loading drills…</p></div>`,
+
+ plans:()=>`<h2>Practice Plans</h2><p class="lead">Ready-to-use plans from Quakes coaches, or build your own from the drill library.</p>
+  <div class="box"><h3>Build a practice plan</h3><p>Pick drills from the library, put them in order and set the minutes. Then download it as a spreadsheet, print it or save it as a PDF.</p>
+   <div class="row" style="margin:0"><button class="btn" onclick="openPlan()">Build a plan</button>${PLAN_FORM_URL?`<a class="btn ghost" href="${esc(PLAN_FORM_URL)}" target="_blank" rel="noopener">+ Submit a practice plan</a>`:''}<span class="small" style="align-self:center">${plan.length?plan.length+' drills in your plan':''}</span></div></div>
+  <div id="planlist"></div>
+  <h3 class="sec">Starter templates</h3>
+  <div class="two"><div class="box"><span class="tag">Outdoor · 90 min</span><h3>Fundamentals practice</h3>
+   <table><tr><td>0–10</td><td>Dynamic warm-up and throwing progression</td></tr><tr><td>10–35</td><td>Rotating defensive skill stations</td></tr><tr><td>35–60</td><td>Hitting and baserunning stations</td></tr><tr><td>60–80</td><td>Situational team defense</td></tr><tr><td>80–90</td><td>Competitive finish and recap</td></tr></table></div>
+  <div class="box"><span class="tag">Indoor · 60 min</span><h3>Small-space practice</h3>
+   <table><tr><td>0–10</td><td>Movement prep and throwing mechanics</td></tr><tr><td>10–30</td><td>Tee and front-toss stations</td></tr><tr><td>30–50</td><td>Position work or live pitching as space allows</td></tr><tr><td>50–60</td><td>Situational quiz and wrap-up</td></tr></table></div></div>`,
+
+ teams:()=>`<h2>${esc(TEAM_TAB_NAME)}</h2><p class="lead">Every Quakes team by age and level, with its head coach and GameChanger page, plus who to contact in the organization.</p>
+  <div class="box"><h3>Team roster</h3>
+   <div class="row" style="margin-top:10px"><input type="search" id="rq" placeholder="Search coach or email" oninput="drawRoster()"><select id="ra" onchange="drawRoster()"><option value="">All ages</option></select><select id="rl" onchange="drawRoster()"><option value="">All levels</option></select></div>
+   <div id="roster" class="tscroll"><p class="small">Loading teams…</p></div><p class="small">Click a column heading to sort.</p></div>
+  <div class="row">${linkBtn('Indoor practice schedule',INDOOR_SCHEDULE_URL,'btn ghost')}${linkBtn('Outdoor practice schedule',OUTDOOR_SCHEDULE_URL,'btn ghost')}</div>
+  <div class="two"><div class="box"><h3>Organization contacts</h3><table>
+   <tr><td>Registrations</td><td>Ashley Brown</td></tr><tr><td>Team accounts / Divvy cards</td><td>Ashley Brown, Brooke Gruwell</td></tr>
+   <tr><td>Outdoor fields (spring/summer)</td><td>Lori Gardner</td></tr><tr><td>Outdoor fields (fall)</td><td>Jon Small</td></tr>
+   <tr><td>Apparel / uniforms</td><td>Jon Small</td></tr><tr><td>Gold / National teams</td><td>Chris Beyer</td></tr><tr><td>Regional teams</td><td>Brett Vasek</td></tr><tr><td>College recruiting</td><td>Kelsey Holmes</td></tr></table></div>
+  <div class="box"><h3>New-coach checklist</h3><ul><li>Team registration and insurance</li><li>Required certifications and background check</li><li>Team budget submitted</li><li>Field and indoor practice times booked</li><li>Parent meeting held</li></ul></div></div>`,
+
+ events:()=>`<h2>Events &amp; Calendar</h2><p class="lead">Practices, tournaments, coach meetings and organization events in one shared calendar. Coaches add events from Google Calendar on their phone; they appear here automatically.</p>
+  ${CALENDAR_ID?`<iframe class="gcal" src="https://calendar.google.com/calendar/embed?src=${encodeURIComponent(CALENDAR_ID)}&ctz=America%2FChicago&showPrint=0&showTitle=0" title="Quakes calendar"></iframe>`:calendarMock()}`,
+
+ resources:()=>`<h2>Coach Resources</h2><p class="lead">Player development, working with parents, recommended reading, and how-tos for the jobs that come up during the season.</p>
+  <h3 class="sec">Player Development</h3><p class="small" style="margin:0 0 10px">Short, constructive check-ins with players and parents. A common evaluation standard has not been adopted.</p>
+  <div class="two"><div class="box"><h3>15-minute check-in guide</h3><ol><li>What is the player doing well?</li><li>Which one or two skills come next?</li><li>How are effort, preparation, attendance and coachability?</li><li>What are the player's goals and preferred positions?</li><li>What will player and coaches do before the next check-in?</li></ol></div>
+  <div class="box"><h3>Pathways</h3><p>High school preparation and college recruiting resources. For recruiting questions, contact the Quakes college recruiting lead listed in the Coaches Information Document.</p></div></div>
+  <h3 class="sec">Parents &amp; Code of Conduct</h3><p class="small" style="margin:0 0 10px">Help families know what to expect.</p>
+  <div class="two"><div class="box"><h3>Season kickoff meeting</h3><ul><li>Team goals and playing-time philosophy</li><li>Practice and tournament schedule</li><li>Team fee and what it covers</li><li>How and when to raise concerns</li></ul></div>
+  <div class="box"><h3>Code of conduct</h3><p>The Quakes code of conduct for coaches, players and parents is in the Coaches Information Document.</p>${isUrl(COACH_INFO_URL)?`<p><a href="${esc(COACH_INFO_URL)}" target="_blank" rel="noopener">Open the Coaches Information Document →</a></p>`:''}</div></div>
+  <h3 class="sec">Reading &amp; How-tos</h3>
+  <div class="two">
+   <div class="box"><h3>Coaching book list</h3><p class="small">Books recommended by Quakes coaches.</p><div class="books">${BOOKS.map(([c,l])=>`<h4>${esc(c)}</h4><ul>${l.map(b=>`<li>${/^title to add$/i.test(b)?need(b):esc(b)}</li>`).join('')}</ul>`).join('')}</div></div>
+   <div class="box"><h3>Booking an umpire for a scrimmage or friendly</h3><p>Umpire contact: ${UMPIRE_CONTACT?esc(UMPIRE_CONTACT):need('contact needed')}</p><ol class="steps">${UMPIRE_STEPS.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>
+  </div>`,
+
+ lead:()=>`<div class="leadhero">${document.querySelector('.top .leadmark').outerHTML}<p>Coach development and mentorship across age groups: sharing what works, growing new coaches, and building leaders on every team.</p></div>
+  <div class="two"><div class="box"><span class="tag">Proposed — not launched</span><h3>Big Sister / Little Sister</h3><p>Pair older and younger Quakes teams for occasional joint practices, game-day support, and player leadership at age-appropriate stations.</p></div>
+  <div class="box"><h3>Monthly coach collaboration</h3><p>A recurring meeting to share what's working, review new hub content, and coordinate events.</p></div></div>`
+ };
+ p.innerHTML=pages[tab]();
+ if(tab==='drills') loadDrills();
+ if(tab==='plans') loadPlans();
+ if(tab==='teams') loadRoster();
+}
+
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const FULLMON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+let calY=2026,calM=11;
+function evs(){return SAMPLE_EVENTS.map(([d,t,s,k])=>({d,t,s,k}))}
+function upcoming(n){const today=new Date().toISOString().slice(0,10);const a=evs().filter(e=>e.d>=today).sort((x,y)=>x.d<y.d?-1:1).slice(0,n);
+ return (a.length?a:evs().slice(0,n)).map(e=>{const [y,m,d]=e.d.split('-');return `<div class="it"><div class="d"><div class="m">${MON[+m-1].toUpperCase()}</div><div class="dd">${+d}</div></div><div><b>${esc(e.t)}</b><div class="small">${esc(e.s)}</div></div></div>`}).join('')+`<p class="small">Sample events for the mock-up. <a href="#" onclick="go('events');return false">View full calendar →</a></p>`}
+function calShift(k){calM+=k;if(calM<0){calM=11;calY--}if(calM>11){calM=0;calY++}$('#calwrap').innerHTML=calGrid()}
+function calGrid(){const first=new Date(calY,calM,1),start=new Date(first);start.setDate(1-first.getDay());
+ const todayS=new Date().toISOString().slice(0,10),list=evs();let h=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<div class="dow">${x}</div>`).join('');
+ for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const ds=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  h+=`<div class="day ${d.getMonth()!==calM?'out':''} ${ds===todayS?'today':''}"><span class="n">${d.getDate()}</span>${list.filter(e=>e.d===ds).map(e=>`<span class="ev ${e.k}" title="${esc(e.t+' · '+e.s)}">${esc(e.t)}</span>`).join('')}</div>`}
+ return `<div class="cal-head"><button class="nb" onclick="calShift(-1)" aria-label="Previous month">‹</button><h3>${FULLMON[calM]} ${calY}</h3><button class="nb" onclick="calShift(1)" aria-label="Next month">›</button><a class="btn" href="https://calendar.google.com" target="_blank" rel="noopener">+ Add event</a></div><div class="cal">${h}</div>`}
+function calendarMock(){return `<div id="calwrap">${calGrid()}</div>
+ <div class="legend"><span><i style="background:#b5122e"></i>Coach meetings</span><span><i style="background:#2f5d8a"></i>Team practices</span><span><i style="background:#2e7d4f"></i>Clinics</span><span><i style="background:#131313"></i>Quakes LEAD</span><span><i style="background:#8a5a12"></i>Social</span></div>
+ <h3>Coming up</h3><div class="agenda">${upcoming(5)}</div>`}
+
+function quick(){return `<div class="quick"><div class="label">QUICK LINKS</div>${QUICK_LINKS.map(([t,u])=>isUrl(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} →</a>`:`<span class="ph">${esc(t)} (link needed)</span>`).join('')}</div>`}
+
+function parseCSV(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'&&t[i+1]=='"'){f+='"';i++}else if(c=='"')q=false;else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);rows.push(r);r=[];f=''}else if(c!='\r')f+=c}if(f||r.length){r.push(f);rows.push(r)}return rows}
+
+/* ---- Practice plans from the form ---- */
+let plans=null;
+async function loadPlans(){
+ const el=()=>$('#planlist');
+ if(!plans){
+  if(!PLANS_CSV_URL){plans=[]}else{try{
+   const rows=parseCSV(await (await fetch(PLANS_CSV_URL)).text());const h=rows.shift().map(x=>x.toLowerCase());const col=k=>h.findIndex(x=>x.includes(k));
+   const m={title:col('title'),age:col('age'),len:col('length'),set:col('setting'),focus:col('focus'),outline:col('outline'),link:col('link'),by:col('submitted'),ok:col('approved')};
+   plans=rows.filter(r=>r.some(x=>x.trim())).filter(r=>m.ok<0||/^(y|yes|true|x)$/i.test((r[m.ok]||'').trim())).map(r=>Object.fromEntries(Object.entries(m).map(([k,i])=>[k,i>=0?r[i]:'']))).filter(p=>(p.title||'').trim());
+  }catch(e){plans=[]}}
+ }
+ if(!el()) return;
+ el().innerHTML=plans.length?`<h3 class="sec">Plans from Quakes coaches</h3><div class="two">${plans.map(p=>`<div class="box">${[p.set,p.len,p.age].filter(Boolean).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}<h3>${esc(p.title)}</h3>${p.focus?`<p class="small">Focus: ${esc(p.focus)}</p>`:''}
+  <table>${(p.outline||'').split(/\n+/).filter(x=>x.trim()).map(l=>{const i=l.indexOf(':');return i>0&&i<12?`<tr><td>${esc(l.slice(0,i))}</td><td>${esc(l.slice(i+1).trim())}</td></tr>`:`<tr><td></td><td>${esc(l)}</td></tr>`}).join('')}</table>
+  ${isUrl(p.link)?`<p><a href="${esc(p.link)}" target="_blank" rel="noopener">Full plan →</a></p>`:''}${p.by?`<p class="small">Shared by ${esc(p.by)}</p>`:''}</div>`).join('')}</div>`:'';
+}
+
+/* ---- Drill library ---- */
+async function fetchDrills(){
+ if(drills) return;
+ if(!DRILLS_CSV_URL){drills=SAMPLE_DRILLS;drillNote='Showing sample drills. Connect the drill form to show real submissions.';return}
+ try{
+  const rows=parseCSV(await (await fetch(DRILLS_CSV_URL)).text());const h=rows.shift().map(x=>x.toLowerCase());
+  const col=k=>h.findIndex(x=>x.includes(k));
+  const m={name:col('name'),category:col('skill')>=0?col('skill'):col('categ'),age:col('age'),duration:col('duration'),equipment:col('equip'),instructions:col('instruct')>=0?col('instruct'):col('setup'),video:col('video'),ok:col('approved')};
+  drills=rows.filter(r=>r.some(x=>x.trim())).filter(r=>m.ok<0||/^(y|yes|true|x)$/i.test((r[m.ok]||'').trim()))
+   .map(r=>Object.fromEntries(Object.entries(m).map(([k,i])=>[k,i>=0?r[i]:''])));
+  drills=drills.filter(d=>(d.name||'').trim());
+  drillNote='';
+  if(!drills.length){drills=SAMPLE_DRILLS;drillNote='No approved drills yet. Showing samples until coaches submit drills.'}
+ }catch(e){drills=SAMPLE_DRILLS;drillNote='Could not load submitted drills right now; showing samples.'}
+}
+async function loadDrills(){await fetchDrills();drawDrills()}
+function drawPlanBar(){const b=$('#planbar');if(!b)return;
+ b.innerHTML=plan.length?`<div class="planbar"><b>${plan.length} drill${plan.length>1?'s':''} in your plan · ${plan.reduce((t,p)=>t+p.m,0)} min</b><button class="btn sm" onclick="openPlan()">Open plan builder</button><button class="btn ghost sm" onclick="clearPlan()">Clear plan</button></div>`:''}
+function drawDrills(){
+ const el=$('#results');if(!el||!drills)return;
+ drawPlanBar();
+ const q=($('#q')?.value||'').toLowerCase(),cat=$('#cat')?.value||'';
+ const a=drills.map((d,i)=>[d,i]).filter(([d])=>(!cat||d.category===cat)&&Object.values(d).join(' ').toLowerCase().includes(q));
+ el.innerHTML=(drillNote?`<p class="small">${esc(drillNote)}</p>`:'')+(a.length?a.map(([d,i])=>{const inP=plan.some(p=>p.i===i);return `<div class="drill"><h3>${esc(d.name)}</h3>
+  ${d.category?`<span class="tag">${esc(d.category)}</span>`:''}${d.age?`<span class="tag">${esc(d.age)}</span>`:''}${d.duration?`<span class="tag">${esc(d.duration)}</span>`:''}${drills===SAMPLE_DRILLS?'<span class="tag">Sample</span>':''}
+  ${d.equipment?`<p><b>Equipment:</b> ${esc(d.equipment)}</p>`:''}<p>${esc(d.instructions)}</p>
+  ${isUrl(d.video)?`<p><a href="${esc(d.video)}" target="_blank" rel="noopener">Watch video →</a></p>`:''}
+  <button class="btn sm ${inP?'ghost':''}" onclick="togglePlan(${i})">${inP?'✓ In your plan':'+ Add to plan'}</button></div>`}).join(''):'<p>No drills match your search.</p>');
+}
+
+/* ---- Team roster (Google Sheet) ---- */
+async function loadRoster(){
+ if(!roster){
+  if(!ROSTER_CSV_URL||!isUrl(ROSTER_CSV_URL)){roster=SAMPLE_ROSTER;rosterNote='Sample rows. Add your teams to the roster Google Sheet and they appear here.'}
+  else{try{
+   const rows=parseCSV(await (await fetch(ROSTER_CSV_URL)).text());const h=rows.shift().map(x=>x.toLowerCase());const col=k=>h.findIndex(x=>x.includes(k));
+   const m=[col('age'),col('level'),col('coach'),col('phone'),col('email'),col('gamechanger')];
+   roster=rows.filter(r=>r.some(x=>x.trim())).map(r=>m.map(i=>i>=0?(r[i]||'').trim():'')).map(r=>{if(/^\d+$/.test(r[0]))r[0]+='U';return r});
+   rosterNote='';
+   if(!roster.length){roster=SAMPLE_ROSTER;rosterNote='No teams in the roster sheet yet. Showing sample rows.'}
+  }catch(e){roster=SAMPLE_ROSTER;rosterNote='Could not load the roster right now; showing sample rows.'}}
+ }
+ const sel=$('#ra');if(sel&&sel.options.length===1){[...new Set(roster.map(r=>r[0]).filter(Boolean))].sort((a,b)=>ageNum(a)-ageNum(b)).forEach(a=>sel.add(new Option(a,a)))}
+ const sl=$('#rl');if(sl&&sl.options.length===1){[...new Set(roster.map(r=>r[1]).filter(Boolean))].sort((a,b)=>lvRank(a)-lvRank(b)||a.localeCompare(b)).forEach(a=>sl.add(new Option(a,a)))}
+ drawRoster();
+}
+function sortR(i){rSort=[i,rSort[0]===i?-rSort[1]:1];drawRoster()}
+function drawRoster(){const el=$('#roster');if(!el||!roster)return;
+ const q=($('#rq')?.value||'').toLowerCase(),a=$('#ra')?.value||'',lv=$('#rl')?.value||'';const [i,dir]=rSort;
+ const rows=roster.filter(r=>(!a||r[0]===a)&&(!lv||r[1]===lv)&&r.join(' ').toLowerCase().includes(q)).sort((x,y)=>{const k=i===0?ageNum(x[0])-ageNum(y[0]):i===1?lvRank(x[1])-lvRank(y[1])||x[1].localeCompare(y[1]):x[i].localeCompare(y[i]);return (k||lvRank(x[1])-lvRank(y[1])||x[2].localeCompare(y[2]))*dir});
+ const H=['Age','Level','Head coach','Phone','Email'];const ar=n=>rSort[0]===n?(rSort[1]>0?' ▲':' ▼'):'';
+ el.innerHTML=(rosterNote?`<p class="small">${need(rosterNote)}</p>`:'')+`<table class="dt"><tr>${H.map((h,n)=>`<th onclick="sortR(${n})">${h}${ar(n)}</th>`).join('')}<th>GameChanger</th></tr>${rows.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${r[3]?`<a href="tel:${esc(r[3].replace(/[^\d+]/g,''))}">${esc(r[3])}</a>`:''}</td><td>${r[4]?`<a href="mailto:${esc(r[4])}">${esc(r[4])}</a>`:''}</td><td>${isUrl(r[5])?`<a href="${esc(r[5])}" target="_blank" rel="noopener">Open →</a>`:''}</td></tr>`).join('')}</table>`}
+
+/* ---- Practice plan builder ---- */
+function togglePlan(i){plan=plan.some(p=>p.i===i)?plan.filter(p=>p.i!==i):[...plan,{i,m:mins(drills[i])||10}];if(planOpen)drawModal();else if(tab==='drills')drawDrills()}
+function clearPlan(){plan=[];if(planOpen)drawModal();else if(tab==='drills')drawDrills()}
+async function openPlan(){await fetchDrills();planOpen=true;const m=document.createElement('div');m.className='modal';m.id='modal';m.onclick=e=>{if(e.target===m)closePlan()};
+ m.innerHTML=`<div class="mbox"><div class="mhead"><h2>Practice Plan Builder</h2><button class="x" onclick="closePlan()" aria-label="Close">×</button></div>
+ <div class="mgrid"><div><div class="row"><input type="search" id="mq" placeholder="Search drills" oninput="drawModal()">
+  <select id="mc" onchange="drawModal()"><option value="">All skills</option>${SKILLS.map(s=>`<option>${s}</option>`).join('')}</select>
+  <select id="ma" onchange="drawModal()"><option value="">Any age</option>${['8U','10U','12U','14U','16U','18U'].map(a=>`<option>${a}</option>`).join('')}</select></div><div id="mlist" class="tscroll"></div></div>
+ <div><h3>Your plan</h3><div id="mplan"></div></div></div></div>`;
+ document.body.appendChild(m);drawModal()}
+function closePlan(){planOpen=false;$('#modal')?.remove();render()}
+function sortM(k){mSort=[k,mSort[0]===k?-mSort[1]:1];drawModal()}
+function drawModal(){const q=($('#mq')?.value||'').toLowerCase(),c=$('#mc')?.value||'',a=$('#ma')?.value||'',[k,dir]=mSort;
+ const val=(d,k)=>k==='min'?mins(d):k==='age'?ageNum(d.age):(d[k]||'');
+ const rows=drills.map((d,i)=>[d,i]).filter(([d])=>(!c||d.category===c)&&fitsAge(d,a)&&Object.values(d).join(' ').toLowerCase().includes(q))
+  .sort(([x],[y])=>{const vx=val(x,k),vy=val(y,k);return (typeof vx==='number'?vx-vy:String(vx).localeCompare(vy))*dir});
+ const ar=n=>mSort[0]===n?(mSort[1]>0?' ▲':' ▼'):'';
+ $('#mlist').innerHTML=(drillNote?`<p class="small">${esc(drillNote)}</p>`:'')+`<table class="dt"><tr><th></th><th onclick="sortM('name')">Drill${ar('name')}</th><th onclick="sortM('category')">Skill${ar('category')}</th><th onclick="sortM('age')">Age${ar('age')}</th><th onclick="sortM('min')">Time${ar('min')}</th></tr>
+  ${rows.map(([d,i])=>{const on=plan.some(p=>p.i===i);return `<tr class="${on?'sel':''}"><td><input type="checkbox" ${on?'checked':''} onchange="togglePlan(${i})" aria-label="Select ${esc(d.name)}"></td><td>${esc(d.name)}</td><td>${esc(d.category)}</td><td>${esc(d.age)}</td><td>${esc(d.duration)}</td></tr>`}).join('')}</table>`;
+ let t=0;
+ $('#mplan').innerHTML=plan.length?`<div class="plist">${plan.map((p,n)=>{const s=t;t+=p.m;return `<div class="pi"><b>${s}–${t}</b><span>${esc(drills[p.i].name)}</span><input type="number" min="1" value="${p.m}" onchange="setMin(${n},this.value)" aria-label="Minutes"> min
+   <button class="mini" onclick="mv(${n},-1)" aria-label="Move up">↑</button><button class="mini" onclick="mv(${n},1)" aria-label="Move down">↓</button><button class="mini" onclick="togglePlan(${p.i})" aria-label="Remove">✕</button></div>`}).join('')}</div>
+   <div class="tot">Total: ${t} minutes</div><div class="small"><b>Save your plan:</b></div>
+   <div class="saves"><button class="btn sm" onclick="dlCSV()">Download spreadsheet</button><button class="btn ghost sm" onclick="printPlan()">Print / Save as PDF</button><button class="btn ghost sm" onclick="copyPlan()">Copy</button><button class="btn ghost sm" onclick="clearPlan()">Clear plan</button></div><div class="okmsg" id="ok"></div>`
+  :'<p class="small">Tick drills on the left. They show up here in order, with minutes you can change.</p>'}
+function setMin(n,v){plan[n].m=Math.max(1,parseInt(v)||1);drawModal()}
+function mv(n,d){const j=n+d;if(j<0||j>=plan.length)return;[plan[n],plan[j]]=[plan[j],plan[n]];drawModal()}
+const PH=['#','Time','Minutes','Drill','Skill','Age','Equipment','Instructions'];
+function planRows(){let t=0;return plan.map((p,n)=>{const d=drills[p.i],s=t;t+=p.m;return [n+1,`${s}-${t}`,p.m,d.name,d.category,d.age,d.equipment,d.instructions]})}
+function dlCSV(){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv=[PH,...planRows()].map(r=>r.map(q).join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='quakes-practice-plan.csv';document.body.appendChild(a);a.click();a.remove();
+ $('#ok').textContent='Saved quakes-practice-plan.csv to your downloads. It opens in Excel or Google Sheets.'}
+function printPlan(){const rows=planRows(),tot=plan.reduce((t,p)=>t+p.m,0);const w=window.open('','_blank');if(!w){$('#ok').textContent='Your browser blocked the new tab. Allow pop-ups for this site and try again.';return}
+ w.document.write(`<!doctype html><title>Quakes practice plan</title><style>body{font-family:Arial,sans-serif;margin:30px;color:#222}h1{color:#b5122e;margin:0 0 4px}table{border-collapse:collapse;width:100%;font-size:13px;margin-top:14px}th,td{border:1px solid #ccc;padding:6px;text-align:left;vertical-align:top}th{background:#131313;color:#fff}.b{margin-top:14px;padding:8px 14px}@media print{.b{display:none}}</style>
+ <h1>Quakes Practice Plan</h1><div>Total ${tot} minutes · Date: ________ · Team: ________</div><table><tr>${PH.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>
+ <button class="b" onclick="print()">Print or Save as PDF</button>`);w.document.close();
+ $('#ok').textContent='Opened a printable page in a new tab. Choose "Save as PDF" in the print dialog to keep a copy.'}
+function copyPlan(){const txt=planRows().map(r=>`${r[1]} min  ${r[3]}${r[4]?' ('+r[4]+')':''}`).join('\n')+`\nTotal: ${plan.reduce((t,p)=>t+p.m,0)} minutes`;
+ const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();
+ $('#ok').textContent=ok?'Copied. Paste it into a Google Doc, text or email.':'Copy was blocked here. Use Download or Print instead.'}
+render();
+
+</script>
+</body>
+</html>
