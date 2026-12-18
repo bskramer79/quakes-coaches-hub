@@ -26,7 +26,7 @@ Most of the hub's content comes from the **Quakes Coaches Hub Content** Google S
 
 | Tab | What it controls |
 |---|---|
-| Roster | Teams & Coaches table. Columns: Age, Level, Head Coach, Phone, Email, GameChanger Link (matched by header name). |
+| Roster | Teams & Coaches table. Columns: Age, Team Name, Level, Head Coach, Phone, Email, Practice Location, GameChanger Link (matched by header name). Two coaches can share a cell, separated by / or ;. |
 | Quick Links | Home quick links (Name, Link, Show on Home). The Indoor/Outdoor schedule buttons and the Drill Videos link are found here by name. |
 | Books | Coaching book list (Category, Title, Author, Link). A blank title shows "Title to add". |
 | Umpire Steps | Steps for booking an umpire. |

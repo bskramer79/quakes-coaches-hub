@@ -139,7 +139,7 @@ const DRILLS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRlcHngB
 // Practice plan form, and its responses sheet published as CSV.
 const PLAN_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScYdUSZ9hC6oGFHkjdqVMgP6ZyKhxxMPuqYwaUb1YLvzTapPw/viewform';
 const PLANS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTs3dwGZpZjTc02j75PzqtTJQ1c-NIJElXQ8C7sheAfL55mjzLmyWEw9VvjZBmteDNrG_FPbNNU5Onf/pub?output=csv';
-// Team roster sheet published as CSV. Columns: Age, Team, Head Coach, Phone, GameChanger Link.
+// Roster tab columns (matched by header): Age, Team Name, Level, Head Coach, Phone, Email, Practice Location, GameChanger Link.
 // "Quakes Coaches Hub Content" Google Sheet, published to the web. Each tab is read by its gid.
 // The values further down are only fallbacks, used if the sheet can't be reached.
 const CONTENT_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRV8aZl_cvYrNMvtGOW3k0WlF95gmQUApNLEiGwrl2gpzrrCm4uMeJqVKFH9YgOQAlOXGfYB6js-E7p/pub?output=csv&single=true&gid=';
@@ -199,7 +199,7 @@ const SAMPLE_DRILLS=[
  {name:'First-to-third decision reads',category:'Baserunning',age:'12U–18U',duration:'15 min',equipment:'Bases, cones',instructions:'Coach shows ball-location cues; runners practice deciding when to advance or hold.',video:''},
  {name:'Cutoff communication walk-through',category:'Team Defense',age:'10U–18U',duration:'20 min',equipment:'Bases, softballs',instructions:'Rehearse alignment, loud calls and throw destination before adding game-speed reps.',video:''}
 ];
-const SAMPLE_ROSTER=[['10U','B','Sample coach','','',''],['12U','A','Sample coach','','',''],['14U','Gold','Sample coach','','','']];
+const SAMPLE_ROSTER=[['10U','10U Sample','','Sample coach','','','',''],['12U','12U Sample','','Sample coach','','','',''],['14U','14U Sample','','Sample coach','','','','']];
 const LEVEL_ORDER=['C','B','A','Regional','Gold','National'];
 const lvRank=l=>{const i=LEVEL_ORDER.findIndex(x=>x.toLowerCase()===String(l).toLowerCase());return i<0?99:i};
 const SKILLS=['Hitting','Pitching','Catching','Infield','Outfield','Baserunning','Team Defense','Other'];
@@ -229,7 +229,7 @@ function render(){
   <div class="cards">
    ${card('drills','Drill Library','Drills by skill and age group, contributed by Quakes coaches.')}
    ${card('plans','Practice Plans','Ready-to-use plans, plus a builder to make your own from the drill library.')}
-   ${card('teams',TEAM_TAB_NAME,'Every team with its coach, phone and GameChanger, plus who to contact.')}
+   ${card('teams',TEAM_TAB_NAME,'Every team with its coach, practice location and GameChanger, plus who to contact.')}
    ${card('events','Events','Coach meetings, clinics and organization events.')}
    ${card('resources','Coach Resources','Player development, parents and code of conduct, books, and booking an umpire.')}
    ${card('lead','Quakes LEAD','Mentorship, coach development and monthly collaboration.')}
@@ -251,9 +251,9 @@ function render(){
   <div class="box"><span class="tag">Indoor · 60 min</span><h3>Small-space practice</h3>
    <table><tr><td>0–10</td><td>Movement prep and throwing mechanics</td></tr><tr><td>10–30</td><td>Tee and front-toss stations</td></tr><tr><td>30–50</td><td>Position work or live pitching as space allows</td></tr><tr><td>50–60</td><td>Situational quiz and wrap-up</td></tr></table></div></div>`,
 
- teams:()=>`<h2>${esc(TEAM_TAB_NAME)}</h2><p class="lead">Every Quakes team by age and level, with its head coach and GameChanger page, plus who to contact in the organization.</p>
+ teams:()=>`<h2>${esc(TEAM_TAB_NAME)}</h2><p class="lead">Every Quakes team by age, with its head coach, practice location and GameChanger page, plus who to contact in the organization.</p>
   <div class="box"><h3>Team roster</h3>
-   <div class="row" style="margin-top:10px"><input type="search" id="rq" placeholder="Search coach or email" oninput="drawRoster()"><select id="ra" onchange="drawRoster()"><option value="">All ages</option></select><select id="rl" onchange="drawRoster()"><option value="">All levels</option></select></div>
+   <div class="row" style="margin-top:10px"><input type="search" id="rq" placeholder="Search team, coach or email" oninput="drawRoster()"><select id="ra" onchange="drawRoster()"><option value="">All ages</option></select><select id="rl" onchange="drawRoster()"><option value="">All levels</option></select><select id="rp" onchange="drawRoster()"><option value="">All locations</option></select></div>
    <div id="roster" class="tscroll"><p class="small">Loading teams…</p></div><p class="small">Click a column heading to sort.</p></div>
   <div class="row">${linkBtn('Indoor practice schedule',INDOOR_SCHEDULE_URL,'btn ghost')}${linkBtn('Outdoor practice schedule',OUTDOOR_SCHEDULE_URL,'btn ghost')}</div>
   <div class="two"><div class="box"><h3>Organization contacts</h3><table>${ORG_CONTACTS.map(([r,n])=>`<tr><td>${esc(r)}</td><td>${n?esc(n):need('name needed')}</td></tr>`).join('')}</table></div>
@@ -353,27 +353,32 @@ function drawDrills(){
 }
 
 /* ---- Team roster (Google Sheet) ---- */
+// Roster row: [age, team, level, coach, phone, email, location, gamechanger]
 async function loadRoster(){
  if(!roster){
   if(!ROSTER_CSV_URL||!isUrl(ROSTER_CSV_URL)){roster=SAMPLE_ROSTER;rosterNote='Sample rows. Add your teams to the roster Google Sheet and they appear here.'}
   else{try{
    const rows=parseCSV(await (await fetch(ROSTER_CSV_URL)).text());const h=rows.shift().map(x=>x.toLowerCase());const col=k=>h.findIndex(x=>x.includes(k));
-   const m=[col('age'),col('level'),col('coach'),col('phone'),col('email'),col('gamechanger')];
+   const m=[col('age'),col('team'),col('level'),col('coach'),col('phone'),col('email'),col('location'),col('gamechanger')];
    roster=rows.filter(r=>r.some(x=>x.trim())).map(r=>m.map(i=>i>=0?(r[i]||'').trim():'')).map(r=>{if(/^\d+$/.test(r[0]))r[0]+='U';return r});
    rosterNote='';
    if(!roster.length){roster=SAMPLE_ROSTER;rosterNote='No teams in the roster sheet yet. Showing sample rows.'}
   }catch(e){roster=SAMPLE_ROSTER;rosterNote='Could not load the roster right now; showing sample rows.'}}
  }
- const sel=$('#ra');if(sel&&sel.options.length===1){[...new Set(roster.map(r=>r[0]).filter(Boolean))].sort((a,b)=>ageNum(a)-ageNum(b)).forEach(a=>sel.add(new Option(a,a)))}
- const sl=$('#rl');if(sl&&sl.options.length===1){[...new Set(roster.map(r=>r[1]).filter(Boolean))].sort((a,b)=>lvRank(a)-lvRank(b)||a.localeCompare(b)).forEach(a=>sl.add(new Option(a,a)))}
+ const fill=(id,i,sort)=>{const sel=$(id);if(sel&&sel.options.length===1){[...new Set(roster.map(r=>r[i]).filter(Boolean))].sort(sort).forEach(a=>sel.add(new Option(a,a)))}};
+ fill('#ra',0,(a,b)=>ageNum(a)-ageNum(b));fill('#rl',2,(a,b)=>lvRank(a)-lvRank(b)||a.localeCompare(b));fill('#rp',6,(a,b)=>a.localeCompare(b));
+ const hasLv=roster.some(r=>r[2]);const lvSel=$('#rl');if(lvSel)lvSel.style.display=hasLv?'':'none';
  drawRoster();
 }
 function sortR(i){rSort=[i,rSort[0]===i?-rSort[1]:1];drawRoster()}
+const splitMulti=v=>String(v||'').split(/\s*[;\/]\s*(?=\S)/).filter(Boolean);
 function drawRoster(){const el=$('#roster');if(!el||!roster)return;
- const q=($('#rq')?.value||'').toLowerCase(),a=$('#ra')?.value||'',lv=$('#rl')?.value||'';const [i,dir]=rSort;
- const rows=roster.filter(r=>(!a||r[0]===a)&&(!lv||r[1]===lv)&&r.join(' ').toLowerCase().includes(q)).sort((x,y)=>{const k=i===0?ageNum(x[0])-ageNum(y[0]):i===1?lvRank(x[1])-lvRank(y[1])||x[1].localeCompare(y[1]):x[i].localeCompare(y[i]);return (k||lvRank(x[1])-lvRank(y[1])||x[2].localeCompare(y[2]))*dir});
- const H=['Age','Level','Head coach','Phone','Email'];const ar=n=>rSort[0]===n?(rSort[1]>0?' ▲':' ▼'):'';
- el.innerHTML=(rosterNote?`<p class="small">${need(rosterNote)}</p>`:'')+`<table class="dt"><tr>${H.map((h,n)=>`<th onclick="sortR(${n})">${h}${ar(n)}</th>`).join('')}<th>GameChanger</th></tr>${rows.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${r[3]?`<a href="tel:${esc(r[3].replace(/[^\d+]/g,''))}">${esc(r[3])}</a>`:''}</td><td>${r[4]?`<a href="mailto:${esc(r[4])}">${esc(r[4])}</a>`:''}</td><td>${isUrl(r[5])?`<a href="${esc(r[5])}" target="_blank" rel="noopener">Open →</a>`:''}</td></tr>`).join('')}</table>`}
+ const q=($('#rq')?.value||'').toLowerCase(),a=$('#ra')?.value||'',lv=$('#rl')?.value||'',pl=$('#rp')?.value||'';const [i,dir]=rSort;
+ const rows=roster.filter(r=>(!a||r[0]===a)&&(!lv||r[2]===lv)&&(!pl||r[6]===pl)&&r.join(' ').toLowerCase().includes(q)).sort((x,y)=>{const k=i===0?ageNum(x[0])-ageNum(y[0]):i===2?lvRank(x[2])-lvRank(y[2])||x[2].localeCompare(y[2]):x[i].localeCompare(y[i]);return (k||lvRank(x[2])-lvRank(y[2])||x[1].localeCompare(y[1]))*dir});
+ const hasLv=roster.some(r=>r[2]);
+ const C=[[0,'Age'],[1,'Team'],...(hasLv?[[2,'Level']]:[]),[3,'Head coach'],[6,'Practice'],[4,'Phone'],[5,'Email']];const ar=n=>rSort[0]===n?(rSort[1]>0?' ▲':' ▼'):'';
+ const cell=(r,n)=>n===0?`<b>${esc(r[0])}</b>`:n===4?splitMulti(r[4]).map(p=>`<a href="tel:${esc(p.replace(/[^\d+]/g,''))}">${esc(p)}</a>`).join('<br>'):n===5?splitMulti(r[5]).map(e=>`<a href="mailto:${esc(e)}">${esc(e)}</a>`).join('<br>'):n===3?splitMulti(r[3]).map(esc).join('<br>'):esc(r[n]);
+ el.innerHTML=(rosterNote?`<p class="small">${need(rosterNote)}</p>`:'')+`<p class="small">${rows.length} of ${roster.length} teams</p><table class="dt"><tr>${C.map(([n,h])=>`<th onclick="sortR(${n})">${h}${ar(n)}</th>`).join('')}<th>GameChanger</th></tr>${rows.map(r=>`<tr>${C.map(([n])=>`<td>${cell(r,n)}</td>`).join('')}<td>${isUrl(r[7])?`<a href="${esc(r[7])}" target="_blank" rel="noopener">Open →</a>`:''}</td></tr>`).join('')}</table>`}
 
 /* ---- Practice plan builder ---- */
 function togglePlan(i){plan=plan.some(p=>p.i===i)?plan.filter(p=>p.i!==i):[...plan,{i,m:mins(drills[i])||10}];if(planOpen)drawModal();else if(tab==='drills')drawDrills()}
