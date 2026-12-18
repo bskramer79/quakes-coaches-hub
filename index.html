@@ -376,7 +376,7 @@ function sortR(i){rSort=[i,rSort[0]===i?-rSort[1]:1];drawRoster()}
 const splitMulti=v=>String(v||'').split(/\s*[;\/]\s*(?=\S)/).filter(Boolean);
 function drawRoster(){const el=$('#roster');if(!el||!roster)return;
  const q=($('#rq')?.value||'').toLowerCase(),a=$('#ra')?.value||'',lv=$('#rl')?.value||'',pl=$('#rp')?.value||'';const [i,dir]=rSort;
- const rows=roster.filter(r=>(!a||r[0]===a)&&(!lv||r[2]===lv)&&(!pl||r[6]===pl)&&r.join(' ').toLowerCase().includes(q)).sort((x,y)=>{const k=i===0?ageNum(x[0])-ageNum(y[0]):i===2?lvRank(x[2])-lvRank(y[2])||x[2].localeCompare(y[2]):x[i].localeCompare(y[i]);return (k||lvRank(x[2])-lvRank(y[2])||x[1].localeCompare(y[1]))*dir});
+ const rows=roster.filter(r=>(!a||r[0]===a)&&(!lv||r[2]===lv)&&(!pl||r[6]===pl)&&r.join(' ').toLowerCase().includes(q)).sort((x,y)=>{const k=i===0?ageNum(x[0])-ageNum(y[0]):i===2?lvRank(x[2])-lvRank(y[2])||x[2].localeCompare(y[2]):x[i].localeCompare(y[i]);return (k||x[1].localeCompare(y[1],undefined,{numeric:true}))*dir});
  const hasLv=roster.some(r=>r[2]);
  const C=[[0,'Age'],[1,'Team'],...(hasLv?[[2,'Level']]:[]),[3,'Head coach'],[6,'Practice'],[4,'Phone'],[5,'Email']];const ar=n=>rSort[0]===n?(rSort[1]>0?' ▲':' ▼'):'';
  const cell=(r,n)=>n===0?`<b>${esc(r[0])}</b>`:n===4?splitMulti(r[4]).map(p=>`<a href="tel:${esc(p.replace(/[^\d+]/g,''))}">${esc(p)}</a>`).join('<br>'):n===5?splitMulti(r[5]).map(e=>`<a href="mailto:${esc(e)}">${esc(e)}</a>`).join('<br>'):n===3?splitMulti(r[3]).map(esc).join('<br>'):esc(r[n]);
