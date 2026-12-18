@@ -1,22 +1,24 @@
 # Nebraska Quakes Coaches Hub
 
-Backup and version history for the code behind the Coaches Hub Google Site:
+Code for the hub embedded in the Coaches Hub Google Site:
 https://sites.google.com/view/nebraskaquakescoacheshub/
 
-The site runs on Google Sites. This repo is only a backup. Changing a file here does **not** change the site.
 
-## Where the code lives on the site
+## How the site uses this repo
 
-`hub.html` is the whole hub. It goes in the one **Custom Embed** box on the site's **Home** page, which you reach through the site editor:
+The hub is served by GitHub Pages from this repo's `main` branch:
+https://bskramer79.github.io/quakes-coaches-hub/
+
+The **Home** page of the Google Site holds one embed set to "By URL" with that address. Saving a change to `main` updates the live hub within a minute or two. You don't have to paste anything into Google Sites or click Publish.
+
+- `index.html` is the whole hub (layout, styles and script).
+- `logo.jpg` is the Quakes logo shown in the header.
+
+The site editor (sign in as the bskramer79 Gmail account) is at
 https://sites.google.com/u/1/d/12PxuTcspMuREOW7BEfqE9YiBbcFlQMM3/p/1wsGLZ5dErhJlczJwPPcEmat6cfDSiCQZ/edit
-(sign in as the bskramer79 Gmail account).
+You only need it for things outside the hub, like the page title or the embed's size.
 
-To update the site:
-1. In the editor, click the embed, click the pencil (Edit), choose "Embed code", and replace everything with the contents of `hub.html`.
-2. Click Next, then Save.
-3. Click **Publish** (top right) to make the change live.
-
-**Logo:** the Quakes logo is stored inside the live embed as a long image string on the `LOGO_URL` line. In this repo that line reads `'__LOGO__'`, which keeps the file readable. Before pasting this file into the site, copy the `LOGO_URL` value from the current embed. If you skip that, the hub shows the text "Quakes" where the logo goes.
+To undo a bad change, revert the commit on `main`. The previous version goes live again in a minute or two.
 
 ## Where the data comes from
 
@@ -32,9 +34,9 @@ The sheets refresh on the hub within about 5 minutes of an edit.
 
 ## Settings at the top of the script
 
-Everything you'd normally change sits at the top of the `<script>` section of `hub.html`:
+Everything you'd normally change sits at the top of the `<script>` section of `index.html`:
 
-- `LOGO_URL`: the logo image (see above).
+- `LOGO_URL`: the logo image file (`logo.jpg`).
 - `TEAM_TAB_NAME`: the label on the Teams & Coaches tab.
 - `DRILL_FORM_URL`, `PLAN_FORM_URL`: the Google Forms coaches use to submit drills and plans.
 - `DRILLS_CSV_URL`, `PLANS_CSV_URL`, `ROSTER_CSV_URL`: the published sheets listed above.
