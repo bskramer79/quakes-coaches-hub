@@ -140,14 +140,18 @@ const DRILLS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRlcHngB
 const PLAN_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScYdUSZ9hC6oGFHkjdqVMgP6ZyKhxxMPuqYwaUb1YLvzTapPw/viewform';
 const PLANS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTs3dwGZpZjTc02j75PzqtTJQ1c-NIJElXQ8C7sheAfL55mjzLmyWEw9VvjZBmteDNrG_FPbNNU5Onf/pub?output=csv';
 // Team roster sheet published as CSV. Columns: Age, Team, Head Coach, Phone, GameChanger Link.
-const ROSTER_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRV8aZl_cvYrNMvtGOW3k0WlF95gmQUApNLEiGwrl2gpzrrCm4uMeJqVKFH9YgOQAlOXGfYB6js-E7p/pub?output=csv';
+// "Quakes Coaches Hub Content" Google Sheet, published to the web. Each tab is read by its gid.
+// The values further down are only fallbacks, used if the sheet can't be reached.
+const CONTENT_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRV8aZl_cvYrNMvtGOW3k0WlF95gmQUApNLEiGwrl2gpzrrCm4uMeJqVKFH9YgOQAlOXGfYB6js-E7p/pub?output=csv&single=true&gid=';
+const CONTENT_TABS = {roster:0, links:101, books:102, umpire:103, contacts:104, checklist:105, events:106, settings:107};
+const ROSTER_CSV_URL = CONTENT_CSV + CONTENT_TABS.roster;
 // Links. Leave '' and the hub shows a yellow "link needed" placeholder.
-const COACH_INFO_URL = 'https://docs.google.com/document/d/1Y4FRqYwXYljXEfIPxJjmvKsvoyQCRlWU4RKpsdiGcjs/edit';
-const OUTDOOR_SCHEDULE_URL = 'https://docs.google.com/spreadsheets/d/1wCF20TCkfyg1w5U4X_kfcXaFvZONu8U-ZuUHutZf-Bk/edit';
-const INDOOR_SCHEDULE_URL = '';
-const DRILL_VIDEOS_URL = '';   // private / unlisted Quakes YouTube channel or playlist
-const UMPIRE_CONTACT = '';     // who coaches contact to book an umpire (name, phone or email)
-const QUICK_LINKS = [
+let COACH_INFO_URL = 'https://docs.google.com/document/d/1Y4FRqYwXYljXEfIPxJjmvKsvoyQCRlWU4RKpsdiGcjs/edit';
+let OUTDOOR_SCHEDULE_URL = 'https://docs.google.com/spreadsheets/d/1wCF20TCkfyg1w5U4X_kfcXaFvZONu8U-ZuUHutZf-Bk/edit';
+let INDOOR_SCHEDULE_URL = '';
+let DRILL_VIDEOS_URL = '';   // private / unlisted Quakes YouTube channel or playlist
+let UMPIRE_CONTACT = '';     // who coaches contact to book an umpire (name, phone or email)
+let QUICK_LINKS = [
   ['Coaches Information Document', COACH_INFO_URL],
   ['Indoor Practice Schedule', INDOOR_SCHEDULE_URL],
   ['Outdoor Practice Schedule', OUTDOOR_SCHEDULE_URL],
@@ -156,14 +160,14 @@ const QUICK_LINKS = [
   ['Submit a Practice Plan', PLAN_FORM_URL]
 ];
 // Coaching book list. Replace the placeholders with real titles.
-const BOOKS = [
+let BOOKS = [
   ['Mental skills', ['Title to add', 'Title to add']],
   ['Hitting philosophy', ['Title to add', 'Title to add']],
   ['Fielding fundamentals', ['Title to add']],
   ['Leadership & team culture', ['Title to add']]
 ];
 // Steps for booking an umpire for a scrimmage or friendly. Draft: confirm with LEAD.
-const UMPIRE_STEPS = [
+let UMPIRE_STEPS = [
   'Confirm the date, time and field with the other coach and the field scheduler.',
   'Request an umpire from the Quakes umpire contact at least a week ahead.',
   'Agree on the fee and who pays.',
@@ -171,9 +175,9 @@ const UMPIRE_STEPS = [
   'Pay the umpire at the field and log it in the team budget.'
 ];
 // Shared Google Calendar ID. When set, the real calendar replaces the mock-up.
-const CALENDAR_ID = '';
+let CALENDAR_ID = '';
 // Mock-up events shown until CALENDAR_ID is set. These are SAMPLES, not real dates.
-const SAMPLE_EVENTS = [
+let SAMPLE_EVENTS = [
   ['2026-12-03','Coaches collaboration meeting','7:00 PM · Location TBD','meeting'],
   ['2026-12-06','14U indoor practice','10:00 AM · Smash Indoor','practice'],
   ['2026-12-10','Quakes LEAD mentorship kickoff','6:30 PM · Virtual','lead'],
@@ -183,6 +187,10 @@ const SAMPLE_EVENTS = [
   ['2027-01-07','Coach education: player development','7:00 PM · Virtual','meeting'],
   ['2027-01-10','14U indoor practice','10:00 AM · Smash Indoor','practice']
 ];
+let ORG_CONTACTS = [['Registrations','Ashley Brown'],['Team accounts / Divvy cards','Ashley Brown, Brooke Gruwell'],['Outdoor fields (spring/summer)','Lori Gardner'],['Outdoor fields (fall)','Jon Small'],['Apparel / uniforms','Jon Small'],['Gold / National teams','Chris Beyer'],['Regional teams','Brett Vasek'],['College recruiting','Kelsey Holmes']];
+let CHECKLIST = ['Team registration and insurance','Required certifications and background check','Team budget submitted','Field and indoor practice times booked','Parent meeting held'];
+let SHOW_DRAFT = true;
+let EVENTS_FROM_SHEET = false;
 /* =============================================== */
 
 const SAMPLE_DRILLS=[
@@ -215,7 +223,7 @@ function card(t,title,body){return `<button class="card" onclick="go('${t}')"><h
 
 function render(){
  $('#nav').innerHTML=TABS.map(([id,l])=>`<button class="${tab===id?'on':''}" onclick="go('${id}')">${esc(l)}</button>`).join('');
- const p=$('#page'); const notice=`<div class="notice"><b>Draft for leadership review.</b> Sample content is labeled. Not yet approved for publishing.</div>`;
+ const p=$('#page'); const notice=SHOW_DRAFT?`<div class="notice"><b>Draft for leadership review.</b> Sample content is labeled. Not yet approved for publishing.</div>`:'';
  const pages={
  home:()=>`${notice}<h1>Welcome to the Coaches Hub</h1><p class="lead">One place for Quakes coaches to share drills and practice plans, develop players, and keep the organization aligned.</p>
   <div class="cards">
@@ -248,11 +256,8 @@ function render(){
    <div class="row" style="margin-top:10px"><input type="search" id="rq" placeholder="Search coach or email" oninput="drawRoster()"><select id="ra" onchange="drawRoster()"><option value="">All ages</option></select><select id="rl" onchange="drawRoster()"><option value="">All levels</option></select></div>
    <div id="roster" class="tscroll"><p class="small">Loading teams…</p></div><p class="small">Click a column heading to sort.</p></div>
   <div class="row">${linkBtn('Indoor practice schedule',INDOOR_SCHEDULE_URL,'btn ghost')}${linkBtn('Outdoor practice schedule',OUTDOOR_SCHEDULE_URL,'btn ghost')}</div>
-  <div class="two"><div class="box"><h3>Organization contacts</h3><table>
-   <tr><td>Registrations</td><td>Ashley Brown</td></tr><tr><td>Team accounts / Divvy cards</td><td>Ashley Brown, Brooke Gruwell</td></tr>
-   <tr><td>Outdoor fields (spring/summer)</td><td>Lori Gardner</td></tr><tr><td>Outdoor fields (fall)</td><td>Jon Small</td></tr>
-   <tr><td>Apparel / uniforms</td><td>Jon Small</td></tr><tr><td>Gold / National teams</td><td>Chris Beyer</td></tr><tr><td>Regional teams</td><td>Brett Vasek</td></tr><tr><td>College recruiting</td><td>Kelsey Holmes</td></tr></table></div>
-  <div class="box"><h3>New-coach checklist</h3><ul><li>Team registration and insurance</li><li>Required certifications and background check</li><li>Team budget submitted</li><li>Field and indoor practice times booked</li><li>Parent meeting held</li></ul></div></div>`,
+  <div class="two"><div class="box"><h3>Organization contacts</h3><table>${ORG_CONTACTS.map(([r,n])=>`<tr><td>${esc(r)}</td><td>${n?esc(n):need('name needed')}</td></tr>`).join('')}</table></div>
+  <div class="box"><h3>New-coach checklist</h3><ul>${CHECKLIST.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div></div>`,
 
  events:()=>`<h2>Events &amp; Calendar</h2><p class="lead">Practices, tournaments, coach meetings and organization events in one shared calendar. Coaches add events from Google Calendar on their phone; they appear here automatically.</p>
   ${CALENDAR_ID?`<iframe class="gcal" src="https://calendar.google.com/calendar/embed?src=${encodeURIComponent(CALENDAR_ID)}&ctz=America%2FChicago&showPrint=0&showTitle=0" title="Quakes calendar"></iframe>`:calendarMock()}`,
@@ -266,7 +271,7 @@ function render(){
   <div class="box"><h3>Code of conduct</h3><p>The Quakes code of conduct for coaches, players and parents is in the Coaches Information Document.</p>${isUrl(COACH_INFO_URL)?`<p><a href="${esc(COACH_INFO_URL)}" target="_blank" rel="noopener">Open the Coaches Information Document →</a></p>`:''}</div></div>
   <h3 class="sec">Reading &amp; How-tos</h3>
   <div class="two">
-   <div class="box"><h3>Coaching book list</h3><p class="small">Books recommended by Quakes coaches.</p><div class="books">${BOOKS.map(([c,l])=>`<h4>${esc(c)}</h4><ul>${l.map(b=>`<li>${/^title to add$/i.test(b)?need(b):esc(b)}</li>`).join('')}</ul>`).join('')}</div></div>
+   <div class="box"><h3>Coaching book list</h3><p class="small">Books recommended by Quakes coaches.</p><div class="books">${BOOKS.map(([c,l])=>`<h4>${esc(c)}</h4><ul>${l.map(b=>{const [t,au,u]=Array.isArray(b)?b:[b];if(!t||/^title to add$/i.test(t))return `<li>${need('Title to add')}</li>`;const nm=isUrl(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t);return `<li>${nm}${au?` <span class="small">by ${esc(au)}</span>`:''}</li>`}).join('')}</ul>`).join('')}</div></div>
    <div class="box"><h3>Booking an umpire for a scrimmage or friendly</h3><p>Umpire contact: ${UMPIRE_CONTACT?esc(UMPIRE_CONTACT):need('contact needed')}</p><ol class="steps">${UMPIRE_STEPS.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>
   </div>`,
 
@@ -282,10 +287,10 @@ function render(){
 
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const FULLMON=['January','February','March','April','May','June','July','August','September','October','November','December'];
-let calY=2026,calM=11;
+let calY=new Date().getFullYear(),calM=new Date().getMonth();
 function evs(){return SAMPLE_EVENTS.map(([d,t,s,k])=>({d,t,s,k}))}
 function upcoming(n){const today=new Date().toISOString().slice(0,10);const a=evs().filter(e=>e.d>=today).sort((x,y)=>x.d<y.d?-1:1).slice(0,n);
- return (a.length?a:evs().slice(0,n)).map(e=>{const [y,m,d]=e.d.split('-');return `<div class="it"><div class="d"><div class="m">${MON[+m-1].toUpperCase()}</div><div class="dd">${+d}</div></div><div><b>${esc(e.t)}</b><div class="small">${esc(e.s)}</div></div></div>`}).join('')+`<p class="small">Sample events for the mock-up. <a href="#" onclick="go('events');return false">View full calendar →</a></p>`}
+ return (a.length?a:evs().slice(0,n)).map(e=>{const [y,m,d]=e.d.split('-');return `<div class="it"><div class="d"><div class="m">${MON[+m-1].toUpperCase()}</div><div class="dd">${+d}</div></div><div><b>${esc(e.t)}</b><div class="small">${esc(e.s)}</div></div></div>`}).join('')+`<p class="small">${EVENTS_FROM_SHEET?'':'Sample events for the mock-up. '}<a href="#" onclick="go('events');return false">View full calendar →</a></p>`}
 function calShift(k){calM+=k;if(calM<0){calM=11;calY--}if(calM>11){calM=0;calY++}$('#calwrap').innerHTML=calGrid()}
 function calGrid(){const first=new Date(calY,calM,1),start=new Date(first);start.setDate(1-first.getDay());
  const todayS=new Date().toISOString().slice(0,10),list=evs();let h=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<div class="dow">${x}</div>`).join('');
@@ -410,7 +415,25 @@ function printPlan(){const rows=planRows(),tot=plan.reduce((t,p)=>t+p.m,0);const
 function copyPlan(){const txt=planRows().map(r=>`${r[1]} min  ${r[3]}${r[4]?' ('+r[4]+')':''}`).join('\n')+`\nTotal: ${plan.reduce((t,p)=>t+p.m,0)} minutes`;
  const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();
  $('#ok').textContent=ok?'Copied. Paste it into a Google Doc, text or email.':'Copy was blocked here. Use Download or Print instead.'}
-render();
+async function sheetTab(g){const r=await fetch(CONTENT_CSV+g+'&t='+Date.now());if(!r.ok)throw new Error(r.status);const rows=parseCSV(await r.text());rows.shift();return rows.filter(x=>x.some(c=>String(c).trim()))}
+const yes=v=>!/^(no|n|false|0|hide)$/i.test(String(v||'').trim());
+function isoDate(v){v=String(v||'').trim();let m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
+ m=v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);if(m){const y=m[3].length===2?'20'+m[3]:m[3];return `${y}-${m[1].padStart(2,'0')}-${m[2].padStart(2,'0')}`}const d=new Date(v);return isNaN(d)?'':d.toISOString().slice(0,10)}
+async function loadContent(){const T=CONTENT_TABS;const get=g=>sheetTab(g).catch(()=>null);
+ const [links,books,ump,contacts,check,events,settings]=await Promise.all([T.links,T.books,T.umpire,T.contacts,T.checklist,T.events,T.settings].map(get));
+ if(links){QUICK_LINKS=links.filter(r=>r[0]&&yes(r[2])).map(r=>[r[0].trim(),(r[1]||'').trim()]);
+  const L=n=>{const r=links.find(r=>(r[0]||'').toLowerCase().includes(n));return r?(r[1]||'').trim():''};
+  INDOOR_SCHEDULE_URL=L('indoor');OUTDOOR_SCHEDULE_URL=L('outdoor');DRILL_VIDEOS_URL=L('video');COACH_INFO_URL=L('coaches information')||COACH_INFO_URL}
+ if(books){const g=[];books.forEach(([c,t,a,u])=>{c=(c||'Other').trim();let e=g.find(x=>x[0]===c);if(!e)g.push(e=[c,[]]);e[1].push([(t||'').trim(),(a||'').trim(),(u||'').trim()])});BOOKS=g}
+ if(ump)UMPIRE_STEPS=ump.map(r=>r[0]).filter(Boolean);
+ if(contacts)ORG_CONTACTS=contacts.filter(r=>r[0]).map(r=>[r[0],r[1]||'']);
+ if(check)CHECKLIST=check.map(r=>r[0]).filter(Boolean);
+ if(events){const k=t=>{t=String(t||'').toLowerCase();return ['meeting','practice','clinic','lead','social'].find(x=>t.includes(x))||'meeting'};
+  SAMPLE_EVENTS=events.map(r=>[isoDate(r[0]),r[1]||'',r[2]||'',k(r[3])]).filter(e=>e[0]&&e[1]);EVENTS_FROM_SHEET=true}
+ if(settings){const S=n=>{const r=settings.find(r=>(r[0]||'').toLowerCase().includes(n));return r?String(r[1]||'').trim():null};
+  const uc=S('umpire');if(uc!==null)UMPIRE_CONTACT=uc;const cal=S('calendar');if(cal)CALENDAR_ID=cal;const db=S('draft');if(db!==null&&db!=='')SHOW_DRAFT=yes(db)}
+ if(!planOpen)render()}
+render();loadContent();
 
 </script>
 </body>

@@ -22,15 +22,22 @@ To undo a bad change, revert the commit on `main`. The previous version goes liv
 
 ## Where the data comes from
 
-The hub reads these Google Sheets, each published to the web as CSV (File > Share > Publish to web):
+Most of the hub's content comes from the **Quakes Coaches Hub Content** Google Sheet (in Brian's Drive), which is published to the web. Each tab feeds one part of the hub:
 
-| Setting | What it is |
+| Tab | What it controls |
 |---|---|
-| `DRILLS_CSV_URL` | Drill submissions (Google Form responses). Only rows with **Approved** ticked show up. |
-| `PLANS_CSV_URL` | Practice plan submissions (Google Form responses). Same Approved rule. |
-| `ROSTER_CSV_URL` | "Quakes Team Roster (Coaches Hub)" sheet. Columns: Age, Level, Head Coach, Phone, Email, GameChanger Link (matched by header name). |
+| Roster | Teams & Coaches table. Columns: Age, Level, Head Coach, Phone, Email, GameChanger Link (matched by header name). |
+| Quick Links | Home quick links (Name, Link, Show on Home). The Indoor/Outdoor schedule buttons and the Drill Videos link are found here by name. |
+| Books | Coaching book list (Category, Title, Author, Link). A blank title shows "Title to add". |
+| Umpire Steps | Steps for booking an umpire. |
+| Org Contacts | Organization contacts table (Role, Name). |
+| New-Coach Checklist | Checklist on the Teams & Coaches tab. |
+| Events | Upcoming events and the calendar (Date, Event, Details, Type: Meeting, Practice, Clinic, LEAD or Social). |
+| Settings | Umpire Contact, Google Calendar ID, Draft Banner (Yes/No). |
 
-The sheets refresh on the hub within about 5 minutes of an edit.
+The hub reads each tab by its gid (see `CONTENT_TABS` in `index.html`). Renaming a tab is fine; deleting one and recreating it changes its gid. Edits show up on the hub within about 5 minutes. The values in the code are only fallbacks for when the sheet can't be reached.
+
+Drills and practice plans come from their own Google Form response sheets (`DRILLS_CSV_URL`, `PLANS_CSV_URL`). Only rows with **Approved** ticked show up.
 
 ## Settings at the top of the script
 
