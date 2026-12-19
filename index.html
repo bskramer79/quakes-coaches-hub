@@ -130,6 +130,26 @@ footer{font-size:12px;color:var(--muted);padding-top:26px}
 <main><div class="wrap page" id="page"></div></main>
 
 <script>
+/* When the hub is served by the EAA Apps Script, the sheet data arrives in
+   window.HUB_DATA (private, no public sheet links needed). Answer the hub's
+   CSV requests from it. On GitHub Pages alone HUB_DATA is absent and nothing changes. */
+(function(){
+ const D=window.HUB_DATA;if(!D)return;
+ const real=window.fetch.bind(window);
+ window.fetch=function(u,o){
+  const s=String(u);let csv=null;
+  if(s.indexOf('/pub?')>-1){
+   const g=(s.match(/[?&]gid=(\d+)/)||[])[1];
+   if(s.indexOf('2PACX-1vRV8aZl')>-1)csv=D.content&&D.content[g||'0'];
+   else if(s.indexOf('2PACX-1vRlcHng')>-1)csv=D.drills;
+   else if(s.indexOf('2PACX-1vTs3dwG')>-1)csv=D.plans;
+  }
+  if(csv!=null)return Promise.resolve(new Response(csv,{status:200,headers:{'Content-Type':'text/csv'}}));
+  return real(u,o);
+ };
+})();
+</script>
+<script>
 /* ============ SETTINGS — edit these ============ */
 // Your Quakes logo image (leave '' to show a text wordmark).
 const LOGO_URL = 'logo.jpg';
