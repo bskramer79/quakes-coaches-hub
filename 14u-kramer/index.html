@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Quakes Kramer 14U">
+<meta property="og:description" content="Schedule, season roadmap, expectations and what to bring, for players and families.">
+<meta name="robots" content="noindex, nofollow">
+<title>Quakes Kramer 14U player site</title>
+<meta name="claude:search" content="Softball team website for 14U players and families. Five tabs in a red bar: Schedule, Season roadmap, Expectations, Evaluations and What to bring, with a tickable packing list. Black header, red navigation and white cards, matching the club's coaches hub. Also a team page, family hub or season info site.">
+<style>
+:root{--red:#b5122e;--deep:#8f0e24;--ink:#131313;--text:#2a2f38;--muted:#5d6572;--line:#e0e3e8;--bg:#f6f7f9;--warn:#fff3c9;--warnink:#6b5000}
+*{box-sizing:border-box;min-width:0}
+html{height:100%}
+body{margin:0;min-height:100%;color-scheme:light;background:var(--bg);color:var(--text);font:16px/1.5 Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:max(16px,3vw)}
+header{background:var(--ink);color:#fff}
+header .wrap{display:flex;align-items:center;gap:20px;padding-block:12px}
+header img{height:62px;display:block;mix-blend-mode:lighten}
+header div div{border-left:1px solid #3a404b;padding-left:20px}
+header b{display:block;font-size:22px;line-height:1.15;font-weight:800}
+header span{font-size:14px;color:#b9c0ca}
+nav{background:var(--red);position:sticky;top:0;z-index:5}
+nav .wrap{display:flex}
+nav a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:12px 18px;min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.15;border-bottom:4px solid transparent}
+nav i{font-style:normal}nav a span{display:block}nav a span::first-letter{text-transform:uppercase}
+nav a:hover{background:var(--deep)}
+nav a[aria-current]{border-color:#fff;background:var(--deep)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #131313;outline-offset:2px}
+nav a:focus-visible{outline-color:#fff;outline-offset:-5px}
+.sample{background:var(--warn);color:var(--warnink);font-size:14px;padding-block:9px}
+main{padding-block:28px 48px}
+section[hidden]{display:none}
+h1{font-size:34px;line-height:1.08;color:var(--ink);margin:0 0 8px;font-weight:800}
+h2{font-size:22px;line-height:1.2;color:var(--ink);margin:34px 0 12px}
+h3{font-size:17px;color:var(--ink);margin:0 0 4px}
+p{margin:0;max-width:66ch}
+.lead{color:var(--muted);margin-bottom:22px}
+.next{background:var(--red);color:#fff;border-radius:10px;display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:center;padding:22px 26px;margin-bottom:14px}
+.next small{font-size:15px;display:block}.next strong{display:block;font-size:30px;line-height:1.1;margin:4px 0 6px}
+.next .n{text-align:center;font-size:15px}.next .n b{display:block;font-size:56px;line-height:1;font-weight:800}
+.ev{display:grid;grid-template-columns:78px 1fr auto;gap:18px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:10px}
+.date{text-align:center;border:1px solid var(--line);border-radius:8px;overflow:hidden;color:var(--ink);font-weight:800;font-size:20px;line-height:1.7}
+.date i{display:block;background:var(--ink);color:#fff;font-style:normal;font-size:14px;line-height:1.7}
+.ev p,.mut{color:var(--muted);font-size:15px}
+.ev a{color:var(--red);font-weight:600;display:inline-block;padding-block:6px;font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:5px;padding:3px 9px;background:var(--warn);color:var(--warnink);white-space:nowrap}
+.tag.maybe{background:#e8eaee;color:#3d4552}
+.box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 22px}
+.gc{background:var(--ink);color:#fff;border-radius:10px;padding:22px 26px;display:flex;gap:18px 28px;align-items:center;justify-content:space-between;margin-top:24px}
+.gc h2{color:#fff;margin:0 0 4px}.gc p{color:#d3d7dd}
+.btn{background:var(--red);color:#fff;border:0;border-radius:8px;font:inherit;font-weight:700;min-height:44px;padding:10px 18px;text-decoration:none;cursor:pointer;flex:none}
+.btn:hover{background:var(--deep)}
+.road{list-style:none;margin:0;padding:0}
+.road>li{display:grid;grid-template-columns:120px 1fr;gap:0 34px;position:relative;padding-bottom:26px}
+.road>li::before{content:"";position:absolute;left:136px;top:8px;bottom:-8px;width:3px;background:var(--red)}
+.road>li:last-child::before{display:none}
+.road>li::after{content:"";position:absolute;left:129px;top:7px;width:17px;height:17px;border-radius:50%;background:#fff;border:4px solid var(--red)}
+.road h2{margin:0;font-size:24px;text-align:right}
+.road ul{list-style:none;margin:0;padding:4px 20px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.road ul li{padding:12px 0;border-top:1px solid var(--line)}.road ul li:first-child{border:0}
+.road b{color:var(--ink);margin-right:8px}.road p{font-size:15px;color:var(--muted)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.three .box b{display:block;font-size:34px;line-height:1.1;color:var(--red);font-weight:800}
+.steps .box{color:#fff;border:0}.steps .box:nth-child(1){background:#5d6572}.steps .box:nth-child(2){background:var(--red)}.steps .box:nth-child(3){background:var(--ink)}
+.steps h3{color:#fff;font-size:20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.two h2{margin-top:0}
+.rules{margin:0;padding:0;list-style:none}.rules li{padding:11px 0;border-top:1px solid var(--line)}.rules li:first-child{border:0;padding-top:0}.rules b{color:var(--ink)}
+.pack label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;border-top:1px solid var(--line);padding:6px 0}
+.pack h2+label{border:0}
+.pack input{width:22px;height:22px;accent-color:var(--red);flex:none;margin:0}
+.pack input:checked+span{text-decoration:line-through;color:var(--muted)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.ghost{background:#fff;color:var(--red);border:1px solid var(--red)}.ghost:hover{background:#fbe9ec}
+.more{color:var(--red);font-weight:600}.dark{background:var(--ink);color:#d3d7dd}.dark h2{color:#fff}
+footer{background:var(--ink);color:#b9c0ca;font-size:14px;padding-block:20px}
+@media(max-width:700px){
+header img{height:46px}header .wrap{gap:14px}header div div{padding-left:14px}header b{font-size:18px}
+nav .wrap{padding-inline:0;display:grid;grid-template-columns:repeat(5,auto)}nav a{font-size:13px;padding:8px 5px;min-height:52px}nav i{display:none}
+main{padding-top:22px}h1{font-size:30px}
+.next{padding:18px}.next strong{font-size:25px}.next .n b{font-size:42px}
+.ev{grid-template-columns:66px 1fr;gap:4px 14px;padding:14px}.ev .date{grid-row:span 2;align-self:start}.ev .tag{justify-self:start}
+.gc{flex-direction:column;align-items:flex-start;padding:20px}
+.road>li{display:block;padding-left:30px}.road>li::before{left:7px}.road>li::after{left:0}.road h2{text-align:left;margin-bottom:8px}.road ul{padding-inline:16px}
+.two{grid-template-columns:1fr}
+.three{gap:8px;grid-template-columns:1fr}.when .box{padding:12px 16px;display:grid;grid-template-columns:130px 1fr;gap:12px;align-items:center;font-size:15px}.three .box b{font-size:24px}
+
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="data:image/jpeg;base64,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" alt="Nebraska Quakes Softball"><div><b>Kramer 14U</b><span>Players and families</span></div></div></header>
+<nav aria-label="Main"><div class="wrap">
+<a href="#schedule">Schedule</a><a href="#roadmap"><span><i>Season </i>roadmap</span></a><a href="#expectations">Expectations</a><a href="#evaluations" aria-label="Evaluations"><span>Eval<i>uation</i>s</span></a><a href="#bring">What to bring</a>
+</div></nav>
+<div class="sample"><div class="wrap">Tournaments marked tentative aren’t booked yet, so check back for changes.</div></div>
+<main class="wrap">
+
+<section id="p-schedule">
+<h1>Spring 2027 schedule</h1>
+<p class="lead">The weekends to hold. Nothing is booked until its tag says confirmed.</p>
+<div id="next"></div>
+<h2>Tournaments</h2>
+<div id="events"></div>
+<h2>League</h2>
+<div class="ev"><div class="date"><i>Thu</i>GOSL</div><div><h3>Thursday league nights</h3><p>The 2027 dates aren’t out yet. Last spring, 14U played Thursdays for ten weeks starting in mid-April, two games a night.</p></div><span class="tag">Dates to come</span></div>
+<div class="gc"><div><h2>Practice times and locations are in GameChanger</h2><p>So are game times, arrival times, fields and any changes. RSVP there too.</p></div><a class="btn" href="https://web.gc.com/">Open GameChanger</a></div>
+</section>
+
+<section id="p-roadmap" hidden>
+<h1>Season roadmap</h1>
+<p class="lead">How the year builds, from winter work to state.</p>
+<ol class="road" id="road"></ol>
+</section>
+
+<section id="p-expectations" hidden>
+<h1>Player and parent expectations</h1>
+<p class="lead">Show up, be on time, work hard and talk to me. If we all do that, the rest of the season takes care of itself. Please read this together.</p>
+<h2>Players</h2>
+<div class="box"><h3>RSVP and be on time</h3><ul class="rules">
+<li><b>RSVP yourself.</b> You answer for every practice and every game, not your parents. RSVP at least 24 hours before a practice, 48 hours before a game (GOSL included), and by Wednesday night for a weekend tournament.</li>
+<li><b>If you can’t make it, tell me beforehand.</b> If you tell me by the deadline that you can’t make it, it doesn’t count against you. If you’re sick or have an emergency after the deadline, that’s okay. Just tell me as soon as you know.</li>
+<li><b>Games:</b> be there by the arrival time in GameChanger, not the start time. That can be an hour and 15 minutes before first pitch.</li>
+<li><b>Indoor practice:</b> be there 10 minutes early.</li>
+<li><b>Outdoor practice:</b> be there 15 minutes early, so stretching is done before practice starts.</li>
+</ul></div>
+<h2>If you don’t RSVP or you’re late</h2>
+<p class="mut" style="margin-bottom:10px">Both count the same, and they add up:</p>
+<div class="three steps">
+<div class="box"><h3>First time</h3>You get one warning.</div>
+<div class="box"><h3>Second time</h3>You don’t start our next game, league or tournament.</div>
+<div class="box"><h3>Third time</h3>You sit at least the first two innings of our next game, league or tournament, or the whole game if we have enough players. You still come in uniform and cheer on your teammates.</div>
+</div>
+<p class="mut" style="margin:10px 0 26px">Go four weeks without a miss and your count starts over.</p>
+<div class="two">
+<div class="box"><h3>Effort and attitude</h3><ul class="rules">
+<li>Hustle on and off the field, at practice and in games.</li>
+<li>Pick up your teammates, especially after a mistake.</li>
+<li>Come in full uniform, and pack and carry your own gear.</li>
+<li>Keep your phone out of the dugout.</li>
+<li>Respect umpires and opponents. Only coaches talk to umpires about calls.</li>
+<li>School comes first. If it conflicts with softball, tell me early.</li>
+</ul></div>
+<div class="box"><h3>Talk to me</h3><p style="padding-top:8px">If you have a question about playing time or your position, come ask me yourself. Don’t bring up playing time at a game or tournament. We’ll talk about what you can work on to get where you want to be.</p></div>
+</div>
+<h2>Parents</h2>
+<div class="box"><ul class="rules">
+<li><b>Wait 24 hours.</b> If something upsets you, give it a day before you bring it to me. If it’s about safety or an injury, contact me right away.</li>
+<li><b>Your daughter talks to me first.</b> Playing-time questions come from her, not from you. Learning to have that conversation is part of growing up in this game.</li>
+<li><b>Let her handle her RSVPs.</b> Remind her if you need to, but the answer should come from her.</li>
+<li><b>Get her there on time.</b> She needs your help to make the arrival times above.</li>
+<li><b>Cheer, don’t coach.</b> During games, instruction comes from the coaches. She can’t listen to two voices at once.</li>
+<li><b>Leave the umpires to the coaches.</b> Be respectful to opponents and their families too.</li>
+<li><b>Positions and playing time are the coaches’ call.</b></li>
+<li><b>Pitch in.</b> When we need volunteers, please take a turn.</li>
+</ul></div>
+<h2>Evaluations</h2>
+<p>Each player gets an evaluation three times: in February, in April, and in early May before tryouts. We’ll go over what she’s doing well and what to work on next. <a class="more" href="#evaluations">See what we evaluate</a></p>
+</section>
+
+<section id="p-evaluations" hidden>
+<h1>What we evaluate</h1>
+<p class="lead">Three times a year we look at your skills, then go over what you’re doing well and what to work on next.</p>
+<div class="three when">
+<div class="box"><b>February</b>First evaluation</div>
+<div class="box"><b>April</b>Second evaluation</div>
+<div class="box"><b>Early May</b>Third evaluation, before tryouts</div>
+</div>
+<h2>The skills</h2>
+<div class="two" id="skills"></div>
+</section>
+
+<section id="p-bring" hidden>
+<h1>What to bring</h1>
+<div class="bar"><p class="lead" style="margin:0">Tick things off as you pack. Your ticks stay on this device only. <span class="tag">Suggested list</span></p><button class="btn ghost" id="clear">Clear ticks</button></div>
+<div class="two" id="pack"></div>
+</section>
+</main>
+<footer><div class="wrap">Nebraska Quakes Softball, Kramer 14U. No player names, photos or phone numbers are posted here.</div></footer>
+<script>
+{
+/* ===== EDIT THESE ===== */
+// start, end, name, place, status ('Tentative', 'Maybe' or 'Confirmed'), note, event page
+const EVENTS=[
+['2027-04-09','2027-04-11','Cornbelt Classic','Omaha/Lincoln','Tentative','Our first tournament and a state qualifier.','cornbelt-classic-3'],
+['2027-04-23','2027-04-25','C-Town Clash','Columbus','Maybe','We may add this one. Keep the weekend in mind.','c-town-clash-nit-6x-points'],
+['2027-05-07','2027-05-09','Mother’s Day Grand Slam','Omaha/Lincoln','Tentative','Mother’s Day weekend.','8th-annual-mothers-day-grand-slam'],
+['2027-06-04','2027-06-06','Diamond Classic','Columbus','Tentative','Last tune-up before state.','8th-annual-diamond-classic'],
+['2027-06-11','2027-06-13','USSSA C State Championships','Omaha, Lincoln or Columbus','Tentative','The one we’re building toward.','usssa-c-state-championships']];
+// month, then [title, note, tag]
+const ROAD=[
+['January',[['Practices start','Practice times and locations are in GameChanger.']]],
+['February',[['First evaluation','What you’re doing well and what to work on next.']]],
+['April',[['Cornbelt Classic','April 9–11, Omaha/Lincoln.','Tentative'],['League starts','GOSL Thursdays. It began in mid-April last year.','Dates to come'],['C-Town Clash','April 23–25, Columbus.','Maybe'],['Second evaluation','A check on how your winter goals are going.']]],
+['May',[['Third evaluation','Early May, before tryouts.'],['Mother’s Day Grand Slam','May 7–9, Omaha/Lincoln.','Tentative'],['Tryouts','The club sets the date.','Dates to come']]],
+['June',[['Diamond Classic','June 4–6, Columbus.','Tentative'],['USSSA C State Championships','June 11–13, Omaha, Lincoln or Columbus.','Tentative']]]];
+const PACK=[
+['Every practice',['Glove','Bat','Batting helmet','Fielding mask','Cleats (turf or tennis shoes indoors)','Full water bottle','Hair ties']],
+['Game day, add',['Full uniform: jersey, pants, socks and belt','Sliding shorts','Batting gloves','Catcher’s gear, if you catch','Warm layer or rain jacket','Sunscreen and eye black','Healthy snacks']],
+['Tournament weekend, add',['Extra socks and a spare undershirt','Lunch and drinks for between games','Cooling towel','Slides for between games','Phone charger, for the car','Any medicine or inhaler you use']],
+['For families',['Folding chairs','Shade tent, if you have one','Cooler with ice and water','Blanket for cold mornings','Cash or card for the gate and food']]];
+const SKILLS=[
+['Hitting',[['Contact','hitting the ball solidly'],['Swing mechanics','balance, timing and a short, direct swing'],['Power','driving the ball'],['Bunting contact','getting bunts down fair and soft'],['Bunting mechanics','being in position early and handling the bat']]],
+['Infield',[['Ground balls','fielding cleanly'],['Range','getting to balls on either side'],['Arm strength','how well your throws carry'],['Arm accuracy','throws your teammate can catch']]],
+['Outfield',[['Catching','fly balls, near you and on the run'],['Moving to the ball','a quick first step and a straight path'],['Arm strength','how well your throws carry'],['Arm accuracy','hitting the cutoff or the base']]],
+['Pitching',[['Mechanics','balance, drive and a smooth arm circle'],['Velocity','how hard you throw'],['Accuracy','throwing strikes']]],
+['Catching',[['Pop time','how quickly you get the ball to second'],['Arm strength','how well your throws carry'],['Mechanics','your target, stance and quick feet'],['Blocking','keeping balls in the dirt in front of you']]]];
+/* ====================== */
+const $=i=>document.getElementById(i),day=s=>{const[y,m,d]=s.split('-');return new Date(y,m-1,d)};
+const mon=d=>d.toLocaleDateString('en-US',{month:'short'}),tag=t=>t?`<span class="tag${t=='Maybe'?' maybe':''}">${t}</span>`:'';
+const now=new Date();now.setHours(0,0,0,0);
+const n=EVENTS.find(e=>e[4]!='Maybe'&&day(e[1])>=now);
+if(n){const a=day(n[0]),k=Math.round((a-now)/864e5);
+$('next').innerHTML=`<div class="next"><div><small>Next tournament</small><strong>${n[2]}</strong>${mon(a)} ${a.getDate()}–${day(n[1]).getDate()}, ${n[3]} (${n[4].toLowerCase()})</div><div class="n">${k>0?`<b>${k}</b>${k==1?'day':'days'} away`:'<b>Now</b>this weekend'}</div></div>`}
+$('events').innerHTML=EVENTS.map(e=>`<div class="ev"><div class="date"><i>${mon(day(e[0]))}</i>${day(e[0]).getDate()}–${day(e[1]).getDate()}</div><div><h3>${e[2]}</h3><p>${e[3]}, Friday to Sunday. ${e[5]}</p><a href="https://nefastpitch.usssa.com/event/${e[6]}/">Event page</a></div>${tag(e[4])}</div>`).join('');
+$('road').innerHTML=ROAD.map(([m,l])=>`<li><h2>${m}</h2><ul>${l.map(x=>`<li><b>${x[0]}</b>${tag(x[2])}${x[1]?`<p>${x[1]}</p>`:''}</li>`).join('')}</ul></li>`).join('');
+$('skills').innerHTML=SKILLS.map(([h,l])=>`<div class="box"><h2>${h}</h2><ul class="rules">${l.map(x=>`<li><b>${x[0]}:</b> ${x[1]}</li>`).join('')}</ul></div>`).join('')+'<div class="box dark"><h2>You won’t be looked at on everything</h2><p>Pitching and catching are for players who pitch or catch. We only evaluate the skills you try.</p></div>';
+const slug=s=>'pk-'+s.toLowerCase().replace(/[^a-z]+/g,'-');
+$('pack').innerHTML=PACK.map(([h,l])=>`<div class="box pack"><h2>${h}</h2>${l.map(x=>`<label><input type="checkbox" id="${slug(x)}"><span>${x}</span></label>`).join('')}</div>`).join('');
+const boxes=[...document.querySelectorAll('.pack input')];
+let saved=[];try{saved=JSON.parse(localStorage.quakesPack||'[]')}catch(e){}
+const save=()=>{try{localStorage.quakesPack=JSON.stringify(boxes.filter(b=>b.checked).map(b=>b.id))}catch(e){}};
+boxes.forEach(b=>{b.checked=saved.includes(b.id);b.onchange=save});
+$('clear').onclick=()=>{boxes.forEach(b=>b.checked=false);save()};
+const tabs=['schedule','roadmap','expectations','evaluations','bring'];
+const show=()=>{const t=tabs.includes(location.hash.slice(1))?location.hash.slice(1):tabs[0];
+tabs.forEach(x=>$('p-'+x).hidden=x!=t);
+document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)};
+addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>

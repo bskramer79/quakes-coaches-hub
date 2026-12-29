@@ -58,3 +58,10 @@ Everything you'd normally change sits at the top of the `<script>` section of `i
 ## Tabs
 
 Home, Drill Library, Practice Plans (plan builder with download, print and copy), Teams & Coaches, Events, Coach Resources, Quakes LEAD.
+
+## Kramer 14U player site
+
+`14u-kramer/index.html` is a separate site for the Kramer 14U players and families. The hub doesn't link to it or use it:
+https://bskramer79.github.io/quakes-coaches-hub/14u-kramer/
+
+Its tournaments, roadmap, skills and packing list are the lists under `EDIT THESE` in the file. Keep player names, photos, phone numbers, and practice times and locations off it, because anyone with the link can open it.
